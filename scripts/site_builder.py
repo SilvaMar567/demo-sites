@@ -144,6 +144,8 @@ def business_context(place, browser_key="", site_base=""):
         "hours_short_fr": hours_summary(is_247, hours)[1],
         "hours": hours,
         "area": home,
+        "open_days": list(range(7)) if (is_247 or not hours) else [
+            [1, 2, 3, 4, 5, 6, 0][i] for i, r in enumerate(hours) if r[2] != "Closed"],
         "nearby": nearby,
         "maps_url": place.get("googleMapsUri", ""),
         "lat": lat,
