@@ -21,6 +21,8 @@ SAMPLE_DATA = {"reviews": [
     {"rating": 5, "author": "Sample reviewer A", "when": "2 weeks ago", "text": "Driveway was clear before 7 am after the big storm, and they came back for the city snowbank."},
     {"rating": 5, "author": "Sample reviewer B", "when": "a month ago", "text": "Easy to set up a seasonal contract by text. Friendly crew."},
     {"rating": 4, "author": "Sample reviewer C", "when": "2 months ago", "text": "Reliable all last winter. Salted our steps without being asked."},
+    {"rating": 5, "author": "Sample reviewer D", "when": "3 months ago", "text": "They plow our small office lot before staff arrive. Never had to call twice."},
+    {"rating": 5, "author": "Sample reviewer E", "when": "a year ago", "text": "Fair price for the season and they always text when they're on the way."}
 ]}
 
 if __name__ == "__main__":
