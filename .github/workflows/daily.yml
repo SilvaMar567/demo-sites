@@ -1,0 +1,48 @@
+name: Daily leads
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 5:17 am Toronto in winter, 6:17 am in summer
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jinja2 requests google-auth
+      - name: Find leads, build sites, fill the sheet
+        env:
+          PLACES_API_KEY: ${{ secrets.PLACES_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          NICHE: ${{ vars.NICHE }}
+          LOCATIONS: ${{ vars.LOCATIONS }}
+          DAILY_COUNT: ${{ vars.DAILY_COUNT }}
+          MAPS_BROWSER_KEY: ${{ vars.MAPS_BROWSER_KEY }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+        run: python scripts/daily.py
+      - name: Save the new sites and the used-business list
+        run: |
+          git config user.name "daily-leads-bot"
+          git config user.email "daily-leads-bot@users.noreply.github.com"
+          git add site data
+          git diff --cached --quiet || git commit -m "Daily leads $(date +%F)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
