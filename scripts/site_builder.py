@@ -92,6 +92,33 @@ def format_hours(opening):
     return False, rows
 
 
+DAY_ABBR_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+DAY_ABBR_FR = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
+
+
+def hours_summary(is_247, rows):
+    """Short hours line for the hero corner, e.g. 'Mon–Fri 6 am – 8 pm, Sat 7 am – 5 pm'."""
+    if is_247:
+        return "Open 24/7", "Ouvert 24 h sur 24, 7 j sur 7"
+    if not rows:
+        return "", ""
+    order = [1, 2, 3, 4, 5, 6, 0]
+    groups = []
+    for idx, (_, _, t_en, t_fr) in enumerate(rows):
+        if t_en == "Closed":
+            continue
+        if groups and groups[-1][2] == t_en and groups[-1][1] == idx - 1:
+            groups[-1][1] = idx
+        else:
+            groups.append([idx, idx, t_en, t_fr])
+    def label(g, abbr):
+        a, b = abbr[order[g[0]]], abbr[order[g[1]]]
+        return a if a == b else f"{a}–{b}"
+    en = ", ".join(f"{label(g, DAY_ABBR_EN)} {g[2]}" for g in groups[:2])
+    fr = ", ".join(f"{label(g, DAY_ABBR_FR)} {g[3]}" for g in groups[:2])
+    return en, fr
+
+
 def business_context(place, browser_key="", site_base=""):
     name = place["displayName"]["text"]
     lat, lng = place["location"]["latitude"], place["location"]["longitude"]
@@ -113,6 +140,8 @@ def business_context(place, browser_key="", site_base=""):
         "show_rating": bool(rating and rating >= 4.0 and count >= 3),
         "review_count": count,
         "is_247": is_247,
+        "hours_short_en": hours_summary(is_247, hours)[0],
+        "hours_short_fr": hours_summary(is_247, hours)[1],
         "hours": hours,
         "area": home,
         "nearby": nearby,
