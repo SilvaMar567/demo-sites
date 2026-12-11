@@ -33,7 +33,7 @@ p{margin:0 0 1rem}
 .btn-amber{background:var(--amber);color:var(--night)}
 .btn-amber:hover{background:var(--amber-dk)}
 .btn-line{border-color:currentColor;background:transparent}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero-track{height:auto}.hero{position:relative}}
 [hidden]{display:none!important}
 
 /* Concept banner: kept on purpose. It's the honest disclosure that this is a pitch, not the owner's site. */
@@ -54,7 +54,8 @@ p{margin:0 0 1rem}
 .dock .btn{min-height:42px;padding:.55rem 1rem;border-radius:999px;font-size:1.05rem;white-space:nowrap}
 
 /* Hero: studio sweep. Night backdrop, a snow floor, one key light from the upper left. */
-.hero{position:relative;min-height:clamp(640px,100svh,900px);overflow:hidden;color:#fff;
+.hero-track{position:relative;height:175vh}
+.hero{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;color:#fff;
   background:
     radial-gradient(120% 70% at 18% 0%,rgba(207,232,246,.10),transparent 60%),
     linear-gradient(180deg,var(--night) 0%,var(--navy) 52%,#1D3A5A 66%,#B9D3E4 67.5%,#E3EEF5 74%,var(--snow) 100%)}
@@ -63,8 +64,8 @@ p{margin:0 0 1rem}
   color:var(--frost);background:linear-gradient(100deg,var(--frost) 42%,#fff 50%,var(--frost) 58%) 100% 0/260% 100% no-repeat;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sweep 2.8s cubic-bezier(.4,0,.2,1) .5s 1 both}
 @keyframes sweep{from{background-position:100% 0}to{background-position:0% 0}}
-.subject{position:absolute;left:50%;bottom:12%;width:min(860px,86vw);transform:translateX(-46%);z-index:2}
-.subject svg{display:block;width:100%;height:auto;overflow:visible}
+.stage{position:absolute;left:0;right:0;bottom:9%;z-index:2}
+.stage svg{display:block;width:100%;height:auto;max-height:44vh;overflow:visible}
 .truck{animation:float 7s ease-in-out infinite alternate;transform-box:fill-box}
 .contact-shadow{animation:shadow 7s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
 @keyframes float{to{transform:translateY(-7px)}}
@@ -80,9 +81,11 @@ p{margin:0 0 1rem}
 .spec .muted{opacity:.72}
 .spec .stars{color:var(--amber)}
 @media (max-width:760px){
-  .hero{min-height:670px;background:radial-gradient(120% 60% at 18% 0%,rgba(207,232,246,.10),transparent 60%),linear-gradient(180deg,var(--night) 0%,var(--navy) 55%,#1D3A5A 67%,#B9D3E4 68.5%,#E3EEF5 76%,var(--snow) 100%)}
+  .hero-track{height:150vh}
+  .hero{min-height:600px;background:radial-gradient(120% 60% at 18% 0%,rgba(207,232,246,.10),transparent 60%),linear-gradient(180deg,var(--night) 0%,var(--navy) 55%,#1D3A5A 67%,#B9D3E4 68.5%,#E3EEF5 76%,var(--snow) 100%)}
   .hero h1{white-space:normal;width:100%;font-size:clamp(4.4rem,30vw,10rem);top:37%;line-height:.8}
-  .subject{width:100vw;bottom:13%;transform:translateX(-50%)}
+  .stage{bottom:11%}
+  .stage svg{width:100%;height:185px;max-height:none}
   .spec.tl{top:84px}.spec.tr{top:84px}
   .spec.tr{max-width:44%}.spec.tl{max-width:48%}
   .dock nav{display:none}
@@ -114,25 +117,45 @@ p{margin:0 0 1rem}
 
 /* Photos */
 .photos{padding:clamp(3.5rem,8vw,6rem) 0 0}
-.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:220px;gap:.6rem;margin-top:2rem}
+.ph-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.5rem 2rem}
+.ph-head h2{margin:0}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:.6rem;margin-top:1.75rem}
 .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--frost)}
 .gallery figure:first-child{grid-row:span 2}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:#7D93A7;font-size:.9rem;text-align:center;padding:1rem;border:1.5px dashed #BCD0DE}
+.ph-empty svg{width:30px;height:30px}
 .credit{position:absolute;left:.5rem;bottom:.5rem;background:rgba(8,22,38,.72);color:#fff;font-size:.72rem;padding:.15rem .45rem;border-radius:4px}
 .credit a{color:#fff}
-.attr{font-size:.85rem;color:var(--muted);margin-top:.75rem}
+.attr{font-size:.85rem;color:var(--muted);margin:0}
 
-/* Reviews: typography, not boxes */
-.reviews{padding:clamp(3.5rem,8vw,6rem) 0}
-.rev-top{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:start}
-.score b{display:block;font:800 clamp(4.5rem,9vw,7rem)/.85 var(--display);letter-spacing:-.03em}
-.score span{color:var(--amber);letter-spacing:.12em}
-.score small{display:block;color:var(--muted);font-size:.9rem}
-.feature blockquote{margin:0;font:500 clamp(1.6rem,3vw,2.3rem)/1.18 var(--display);text-wrap:pretty}
-.rev-who{margin-top:.9rem;color:var(--muted);font-size:.95rem}
-.rev-who a{color:var(--ink);font-weight:600;text-decoration:none}
-.rev-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--rule)}
-.rev-more blockquote{margin:0 0 .6rem}
+/* Reviews: a snowy street, one house per Google review */
+.reviews{background:var(--night);color:#fff;padding:clamp(3.5rem,8vw,6rem) 0;margin-top:clamp(3.5rem,8vw,6rem)}
+.reviews .lede{color:#B9CCDC;margin:0}
+.rv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem 3rem}
+.score{display:flex;align-items:center;gap:1rem}
+.score b{font:800 clamp(3.6rem,7vw,5.5rem)/.85 var(--display);letter-spacing:-.03em}
+.score .stars{color:var(--amber);letter-spacing:.12em}
+.score small{display:block;color:#B9CCDC;font-size:.9rem}
+.street{--hw:clamp(150px,18vw,220px);display:flex;justify-content:center;align-items:flex-end;gap:0;margin:2.5rem 0 0;padding:0 1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  background:linear-gradient(180deg,transparent 0 calc(100% - var(--hw)*.28),#F6FAFC calc(100% - var(--hw)*.28))}
+.house{flex:0 0 auto;width:var(--hw);background:none;border:0;padding:0 0 0;cursor:pointer;position:relative;scroll-snap-align:center;color:inherit}
+.house svg{display:block;width:100%;height:auto}
+.house .pin{position:absolute;left:50%;top:0;transform:translate(-50%,-4px);background:#fff;color:var(--navy);font:700 .95rem/1 var(--display);padding:.35rem .55rem;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.house .pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
+.house[aria-selected="true"] .pin{background:var(--amber)}
+.house[aria-selected="true"] .pin::after{border-top-color:var(--amber)}
+.house .win{fill:#2A4766;transition:fill .3s}
+.house[aria-selected="true"] .win{fill:#FFD98A}
+.house:focus-visible{outline-offset:-4px}
+.rv-card{margin:2rem 0 1rem;max-width:820px}
+.rv-card blockquote{margin:0;font:500 clamp(1.5rem,2.8vw,2.1rem)/1.2 var(--display);text-wrap:pretty}
+.rv-card .rv-stars{color:var(--amber);letter-spacing:.12em;margin-bottom:.6rem}
+.rv-who{margin-top:.9rem;color:#B9CCDC;font-size:.95rem}
+.rv-who a{color:#fff;font-weight:600;text-decoration:none}
+.reviews .attr{color:#8FA6BA}
+.reviews .attr a{color:var(--ice)}
+@media (max-width:860px){.street{justify-content:flex-start}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}.gallery figure:first-child{grid-column:span 2;grid-row:auto}}
 
 /* Area */
 .area{background:var(--frost);padding:clamp(3.5rem,8vw,6rem) 0}
@@ -174,8 +197,6 @@ details p{color:var(--muted);max-width:62ch}
   .intro .actions{justify-content:flex-start}
   .svc-list{grid-template-columns:1fr}
   .steps ol{grid-template-columns:1fr;gap:1.75rem}
-  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
-  .rev-top{grid-template-columns:1fr;gap:1.25rem}
   .callbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(8,22,38,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.12)}
   .callbar .btn-line{color:#fff}
 }
@@ -205,11 +226,12 @@ details p{color:var(--muted);max-width:62ch}
 </div>
 
 <main id="top">
+<div class="hero-track" id="heroTrack">
 <section class="hero" aria-labelledby="h1">
   <h1 id="h1" data-i18n="heroH">Snow removal</h1>
 
-  <div class="subject" aria-hidden="true">
-    <svg viewBox="0 0 820 380">
+  <div class="stage" aria-hidden="true">
+    <svg id="stageSvg" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax meet">
       <defs>
         <radialGradient id="cs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0A1A2B" stop-opacity=".62"/><stop offset=".6" stop-color="#0A1A2B" stop-opacity=".22"/><stop offset="1" stop-color="#0A1A2B" stop-opacity="0"/></radialGradient>
         <linearGradient id="paint" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E3EBF1"/><stop offset="1" stop-color="#9DB0C0"/></linearGradient>
@@ -220,10 +242,15 @@ details p{color:var(--muted);max-width:62ch}
         <radialGradient id="rim" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#F4F8FB"/><stop offset=".6" stop-color="#A9BBCA"/><stop offset="1" stop-color="#5F7385"/></radialGradient>
         <linearGradient id="snowpile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DCE9"/></linearGradient>
       </defs>
-      <ellipse class="contact-shadow" cx="420" cy="344" rx="372" ry="20" fill="url(#cs)"/>
-      <g class="truck">
-        <!-- snow being pushed -->
-        <path d="M0 336 C10 300 40 284 70 290 C92 276 118 290 122 312 L126 338 Z" fill="url(#snowpile)"/>
+      <rect x="0" y="352" width="1600" height="48" fill="#3B4756"/>
+      <rect x="0" y="352" width="1600" height="3" fill="#5A6878"/>
+      <clipPath id="snowClip"><rect id="snowClipRect" x="0" y="0" width="700" height="400"/></clipPath>
+      <g clip-path="url(#snowClip)"><rect x="0" y="334" width="1600" height="66" fill="url(#snowpile)"/>
+      <path d="M0 334 Q 20 326 40 334 T 80 334 T 120 334 T 160 334 T 200 334 T 240 334 T 280 334 T 320 334 T 360 334 T 400 334 T 440 334 T 480 334 T 520 334 T 560 334 T 600 334 T 640 334 T 680 334 T 720 334 T 760 334 T 800 334 T 840 334 T 880 334 T 920 334 T 960 334 T 1000 334 T 1040 334 T 1080 334 T 1120 334 T 1160 334 T 1200 334 T 1240 334 T 1280 334 T 1320 334 T 1360 334 T 1400 334 T 1440 334 T 1480 334 T 1520 334 T 1560 334 T 1600 334 V 340 H 0 Z" fill="#FFFFFF"/></g>
+      <g id="mover" transform="translate(560 0)">
+        <ellipse class="contact-shadow" cx="420" cy="350" rx="372" ry="14" fill="url(#cs)"/>
+        <g id="pile" transform="translate(80 352) scale(.75)"><path d="M0 0 C-4 -30 -30 -46 -58 -40 C-80 -56 -110 -44 -116 -20 C-132 -18 -140 -6 -142 0 Z" fill="url(#snowpile)"/><path d="M-58 -40 C-70 -46 -86 -44 -96 -34" stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".8"/></g>
+        <g class="truck">
         <!-- blade + frame -->
         <path d="M132 262 L186 254 L186 272 L132 282 Z" fill="#33475B"/>
         <path d="M70 172 C102 200 112 252 96 336 L150 336 L150 170 Z" fill="url(#blade)"/>
@@ -255,6 +282,7 @@ details p{color:var(--muted);max-width:62ch}
         <circle cx="284" cy="300" r="52" fill="url(#tire)"/><circle cx="284" cy="300" r="26" fill="url(#rim)"/><circle cx="284" cy="300" r="7" fill="#33475B"/>
         <circle cx="662" cy="300" r="52" fill="url(#tire)"/><circle cx="662" cy="300" r="26" fill="url(#rim)"/><circle cx="662" cy="300" r="7" fill="#33475B"/>
       </g>
+      </g>
     </svg>
   </div>
 
@@ -266,6 +294,7 @@ details p{color:var(--muted);max-width:62ch}
   <div class="spec bl"><b data-i18n="hoursB">Hours</b><span data-en="Mon–Fri 6 am – 8 pm, Sat 7 am – 5 pm" data-fr="lun.–ven. 6 h à 20 h, sam. 7 h à 17 h">Mon–Fri 6 am – 8 pm, Sat 7 am – 5 pm</span></div>
   <div class="spec br"><a href="tel:+16135550142"><span data-i18n="callText">Call or text</span><b>(613) 555-0142</b></a></div>
 </section>
+</div>
 
 <section class="intro" aria-label="Introduction">
   <div class="wrap">
@@ -306,23 +335,32 @@ details p{color:var(--muted);max-width:62ch}
   </div>
 </section>
 
-<section class="photos" id="photos" aria-labelledby="ph-h" hidden>
+<section class="photos" id="photos" aria-labelledby="ph-h">
   <div class="wrap">
-    <h2 id="ph-h" data-i18n="phH">On the job</h2>
-    <div class="gallery" id="gallery"></div>
-    <p class="attr" data-i18n="phAttr">Photos from Google Maps.</p>
+    <div class="ph-head">
+      <h2 id="ph-h" data-i18n="phH">On the job</h2>
+      <p class="attr" id="phAttr" data-i18n="phAttr">Photos from Polar Line Snow Services's Google profile.</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure><figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure><figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure><figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure><figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure>
+    </div>
   </div>
 </section>
 
 <section class="reviews" id="reviews" aria-labelledby="rv-h" hidden>
   <div class="wrap">
-    <h2 id="rv-h" data-i18n="rvH" style="margin-bottom:2rem">What customers say on Google</h2>
-    <div class="rev-top">
-      <div class="score"><b>4.8</b><span aria-hidden="true">★★★★★</span><small data-i18n-n="reviewsN" data-n="37">37 reviews</small></div>
-      <div class="feature" id="revFeature"></div>
+    <div class="rv-head">
+      <div>
+        <h2 id="rv-h" data-i18n="rvH">Reviews from around the neighbourhood</h2>
+        <p class="lede" data-i18n="rvLede">Tap a house to read a review left on Google.</p>
+      </div>
+      <div class="score"><b>4.8</b><div><span class="stars" aria-hidden="true">★★★★★</span><small data-i18n-n="reviewsOnGoogle" data-n="37">37 reviews on Google</small></div></div>
     </div>
-    <div class="rev-more" id="revMore"></div>
-    <p class="attr" id="revAttr"><span data-i18n="rvAttr">Reviews from Google.</span> <a href="https://maps.google.com/" target="_blank" rel="noopener" data-i18n="rvAll">Read all reviews</a></p>
+  </div>
+  <div class="street" id="street" role="tablist" aria-label="Reviews"></div>
+  <div class="wrap">
+    <figure class="rv-card" id="rvCard" role="tabpanel" aria-live="polite"></figure>
+    <p class="attr" id="revAttr"><span data-i18n="rvAttr">Houses are drawings. Reviews come from Google.</span> <a href="https://maps.google.com/" target="_blank" rel="noopener" data-i18n="rvAll">Read all reviews</a></p>
   </div>
 </section>
 
@@ -391,7 +429,7 @@ details p{color:var(--muted);max-width:62ch}
 {
 const BIZ = {"area": "Barrhaven", "brand": "Ottawa Web SEO", "brandPhone": "343-580-9099", "brandTel": "+13435809099", "name": "Polar Line Snow Services", "near": ["Riverside South", "Manotick"], "placeId": "SAMPLE"};
 const KEY = "";
-const PREVIEW = {"reviews": [{"rating": 5, "author": "Sample reviewer A", "when": "2 weeks ago", "text": "Driveway was clear before 7 am after the big storm, and they came back for the city snowbank."}, {"rating": 5, "author": "Sample reviewer B", "when": "a month ago", "text": "Easy to set up a seasonal contract by text. Friendly crew."}, {"rating": 4, "author": "Sample reviewer C", "when": "2 months ago", "text": "Reliable all last winter. Salted our steps without being asked."}]};
+const PREVIEW = {"reviews": [{"rating": 5, "author": "Sample reviewer A", "when": "2 weeks ago", "text": "Driveway was clear before 7 am after the big storm, and they came back for the city snowbank."}, {"rating": 5, "author": "Sample reviewer B", "when": "a month ago", "text": "Easy to set up a seasonal contract by text. Friendly crew."}, {"rating": 4, "author": "Sample reviewer C", "when": "2 months ago", "text": "Reliable all last winter. Salted our steps without being asked."}, {"rating": 5, "author": "Sample reviewer D", "when": "3 months ago", "text": "They plow our small office lot before staff arrive. Never had to call twice."}, {"rating": 5, "author": "Sample reviewer E", "when": "a year ago", "text": "Fair price for the season and they always text when they're on the way."}]};
 const n = BIZ.name, a = BIZ.area;
 const near = (and) => BIZ.near.length ? ` ${and.prefix} ${BIZ.near.join(` ${and.join} `)}` : "";
 const T = {
@@ -414,8 +452,8 @@ const T = {
     st1: "Call or text", st1p: "Share your address and the size of your driveway or lot.",
     st2: "Pick a plan", st2p: "Choose per-visit service or one price for the season.",
     st3: "Wake up to a clear driveway", st3p: "The crew comes out when snow reaches the amount set in your plan.",
-    phH: "On the job", phAttr: "Photos from Google Maps.",
-    rvH: "What customers say on Google", rvAttr: "Reviews from Google.", rvAll: "Read all reviews",
+    phH: "On the job", phAttr: `Photos from ${n}'s Google profile.`, phSlot: "Photo from their Google profile", reviewsOnGoogle: c => `${c} reviews on Google`, rvLede: "Tap a house to read a review left on Google.",
+    rvH: "Reviews from around the neighbourhood", rvAttr: "Houses are drawings. Reviews come from Google.", rvAll: "Read all reviews", reviewN: (i, t) => `Review ${i} of ${t}`,
     arH: `Serving ${a} and nearby`, arLede: "Call or text your address to check whether your street is on the route.", checkStreet: "Check my street",
     mapPreview: "The live Google map shows here.", openMaps: "Open in Google Maps",
     faqH: "Snow removal questions",
@@ -425,7 +463,7 @@ const T = {
     q4: "Do you cover my street?", a4: `${n} is based in ${a}. Call or text your address to check.`,
     ctH: "Get on the route before the next storm", gbp: "View on Google Maps",
     footConcept: `Concept website by ${BIZ.brand}, not affiliated with ${n}. <a href="tel:${BIZ.brandTel}">${BIZ.brandPhone}</a>`,
-    langBtn: "FR", langLabel: "Français", previewNote: "Sample reviews for this preview only. Real demo sites load each business's reviews from Google."
+    langBtn: "FR", langLabel: "Français", previewNote: "Sample reviews for this preview only. Real demo sites show the business's own Google reviews."
   },
   fr: {
     concept: `<strong>Site Web conceptuel</strong> préparé par ${BIZ.brand}. Aucune affiliation avec ${n}.`,
@@ -446,8 +484,8 @@ const T = {
     st1: "Appelez ou textez", st1p: "Donnez votre adresse et la taille de votre entrée ou stationnement.",
     st2: "Choisissez un forfait", st2p: "Service à la visite ou un seul prix pour la saison.",
     st3: "Réveillez-vous avec une entrée dégagée", st3p: "L'équipe passe quand la neige atteint la quantité prévue à votre forfait.",
-    phH: "Sur le terrain", phAttr: "Photos tirées de Google Maps.",
-    rvH: "Ce que disent les clients sur Google", rvAttr: "Avis tirés de Google.", rvAll: "Lire tous les avis",
+    phH: "Sur le terrain", phAttr: `Photos du profil Google de ${n}.`, phSlot: "Photo de leur profil Google", reviewsOnGoogle: c => `${c} avis sur Google`, rvLede: "Touchez une maison pour lire un avis laissé sur Google.",
+    rvH: "Les avis du voisinage", rvAttr: "Les maisons sont des illustrations. Les avis viennent de Google.", rvAll: "Lire tous les avis", reviewN: (i, t) => `Avis ${i} sur ${t}`,
     arH: `Au service de ${a} et des environs`, arLede: "Appelez ou textez votre adresse pour savoir si votre rue est sur la route.", checkStreet: "Vérifier ma rue",
     mapPreview: "La carte Google s'affiche ici.", openMaps: "Ouvrir dans Google Maps",
     faqH: "Questions sur le déneigement",
@@ -463,14 +501,54 @@ const T = {
 let lang = "en";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 let REVIEWS = [];
+const HOUSES = [
+  {wall:"#8B4A3C", roof:"#2B3440", door:"#1E2A36", trim:"#E9EEF2", type:"gable"},
+  {wall:"#6E8597", roof:"#24303C", door:"#8B4A3C", trim:"#F3F6F8", type:"garage"},
+  {wall:"#D9DDD8", roof:"#3A4450", door:"#2E5A4A", trim:"#FFFFFF", type:"hip"},
+  {wall:"#4E5F52", roof:"#22292F", door:"#C9A15A", trim:"#EEF2EE", type:"gable"},
+  {wall:"#A3685A", roof:"#2E3842", door:"#1E2A36", trim:"#F3F0EC", type:"garage"}
+];
+function houseSvg(h){
+  const roof = h.type === "hip"
+    ? `<path d="M22 92 L60 56 L140 56 L178 92 Z" fill="${h.roof}"/><path d="M22 92 L60 56 L140 56 L178 92" stroke="#fff" stroke-opacity=".9" stroke-width="5" fill="none"/>`
+    : `<path d="M20 96 L100 40 L180 96 Z" fill="${h.roof}"/><path d="M20 96 L100 40 L180 96" stroke="#fff" stroke-opacity=".95" stroke-width="6" fill="none" stroke-linejoin="round"/>`;
+  const garage = h.type === "garage" ? `<rect x="112" y="128" width="54" height="46" fill="${h.trim}"/><path d="M112 140h54M112 152h54M112 164h54" stroke="#C7D2DA" stroke-width="2"/>` : `<rect class="win" x="122" y="118" width="34" height="28" rx="2"/><path d="M139 118v28M122 132h34" stroke="${h.trim}" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 200 230" aria-hidden="true">
+    <rect x="34" y="92" width="132" height="82" fill="${h.wall}"/>
+    <rect x="34" y="92" width="132" height="8" fill="#000" opacity=".12"/>
+    ${roof}
+    <rect x="130" y="34" width="14" height="30" fill="${h.roof}"/><rect x="128" y="30" width="18" height="6" fill="#fff"/>
+    <rect class="win" x="46" y="112" width="34" height="28" rx="2"/><path d="M63 112v28M46 126h34" stroke="${h.trim}" stroke-width="3"/>
+    <rect x="86" y="126" width="22" height="48" fill="${h.door}"/><circle cx="103" cy="152" r="1.8" fill="#F2B134"/>
+    ${garage}
+    <path d="M0 174 H200 V230 H0 Z" fill="#F6FAFC"/>
+    <path d="M84 174 L112 174 L128 230 L70 230 Z" fill="#4A5868"/>
+    <path d="M0 174 C30 168 60 176 84 174 L70 230 H0 Z" fill="#FFFFFF"/><path d="M112 174 C140 170 170 177 200 174 V230 H128 Z" fill="#FFFFFF"/>
+  </svg>`;
+}
+let current = 0;
 function renderReviews(){
   if (!REVIEWS.length) return;
-  const who = r => `<p class="rev-who">${r.uri ? `<a href="${esc(r.uri)}" target="_blank" rel="noopener">${esc(r.author)}</a>` : esc(r.author)}, ${esc(r.when)}</p>`;
-  const [top, ...rest] = REVIEWS;
-  document.getElementById("revFeature").innerHTML = `<blockquote>“${esc(top.text)}”</blockquote>${who(top)}`;
-  document.getElementById("revMore").innerHTML = rest.slice(0, 3).map(r => `<figure style="margin:0"><blockquote>“${esc(r.text)}”</blockquote>${who(r)}</figure>`).join("");
-  document.getElementById("revMore").hidden = !rest.length;
-  if (PREVIEW) document.getElementById("revAttr").textContent = T[lang].previewNote;
+  const t = T[lang];
+  const street = document.getElementById("street");
+  street.innerHTML = REVIEWS.map((r, i) => `
+    <button class="house" type="button" role="tab" id="house${i}" aria-selected="${i === current}" aria-controls="rvCard" aria-label="${esc(t.reviewN(i + 1, REVIEWS.length))}">
+      <span class="pin">${"★".repeat(Math.round(r.rating))}</span>${houseSvg(HOUSES[i % HOUSES.length])}
+    </button>`).join("");
+  street.querySelectorAll(".house").forEach((b, i) => {
+    b.addEventListener("click", () => { current = i; renderReviews(); document.getElementById("house" + i).focus(); });
+    b.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault(); current = (current + (e.key === "ArrowRight" ? 1 : REVIEWS.length - 1)) % REVIEWS.length;
+        renderReviews(); const nb = document.getElementById("house" + current); nb.focus(); nb.scrollIntoView({block: "nearest", inline: "center"});
+      }
+    });
+  });
+  const r = REVIEWS[current];
+  document.getElementById("rvCard").innerHTML = `<div class="rv-stars" aria-label="${r.rating} / 5">${"★".repeat(Math.round(r.rating))}${"☆".repeat(5 - Math.round(r.rating))}</div>
+    <blockquote>“${esc(r.text)}”</blockquote>
+    <figcaption class="rv-who">${r.uri ? `<a href="${esc(r.uri)}" target="_blank" rel="noopener">${esc(r.author)}</a>` : esc(r.author)}, ${esc(r.when)}</figcaption>`;
+  if (PREVIEW) document.getElementById("revAttr").textContent = t.previewNote;
   document.getElementById("reviews").hidden = false;
 }
 function applyLang(l){
@@ -485,14 +563,17 @@ function applyLang(l){
 }
 document.getElementById("lang").addEventListener("click", () => applyLang(lang === "en" ? "fr" : "en"));
 function showPhotos(photos){
-  if (photos.length < 3) return;
-  document.getElementById("gallery").innerHTML = photos.slice(0, 5).map(p =>
-    `<figure><img loading="lazy" src="${esc(p.src)}" alt="Photo of ${esc(n)}"><span class="credit">${p.credit}</span></figure>`).join("");
-  document.getElementById("photos").hidden = false;
+  const slots = document.querySelectorAll("#gallery figure");
+  if (!photos.length) { if (!PREVIEW) document.getElementById("photos").hidden = true; return; }
+  photos.slice(0, slots.length).forEach((p, i) => {
+    slots[i].className = "";
+    slots[i].innerHTML = `<img loading="lazy" src="${esc(p.src)}" alt="Photo from ${esc(n)}'s Google profile"><span class="credit">${p.credit}</span>`;
+  });
+  slots.forEach((f, i) => { if (i >= photos.length) f.remove(); });
 }
 async function loadLive(){
   if (PREVIEW) { REVIEWS = PREVIEW.reviews || []; renderReviews(); showPhotos(PREVIEW.photos || []); return; }
-  if (!KEY) return;
+  if (!KEY) { document.getElementById("photos").hidden = true; return; }
   await new Promise((res, rej) => {
     window.__mapsReady = res;
     const s = document.createElement("script");
@@ -502,8 +583,8 @@ async function loadLive(){
   const { Place } = await google.maps.importLibrary("places");
   const place = new Place({ id: BIZ.placeId });
   await place.fetchFields({ fields: ["reviews", "photos"] });
-  REVIEWS = (place.reviews || []).filter(r => r.rating >= 4 && r.text).sort((x, y) => (y.text.length > 60) - (x.text.length > 60)).slice(0, 4).map(r => ({
-    text: r.text, author: r.authorAttribution?.displayName || "Google user", uri: r.authorAttribution?.uri || "", when: r.relativePublishTimeDescription || ""
+  REVIEWS = (place.reviews || []).filter(r => r.rating >= 4 && r.text).slice(0, 5).map(r => ({
+    rating: r.rating, text: r.text, author: r.authorAttribution?.displayName || "Google user", uri: r.authorAttribution?.uri || "", when: r.relativePublishTimeDescription || ""
   }));
   renderReviews();
   showPhotos((place.photos || []).slice(0, 5).map(p => {
@@ -511,6 +592,46 @@ async function loadLive(){
     return { src: p.getURI({ maxWidth: 1100 }), credit: at ? `<a href="${esc(at.uri)}" target="_blank" rel="noopener">${esc(at.displayName)}</a>` : "Google Maps" };
   }));
 }
+
+// Scroll scene: the plow drives left and clears the driveway as the page scrolls.
+(() => {
+  const track = document.getElementById("heroTrack"), svg = document.getElementById("stageSvg");
+  const mover = document.getElementById("mover"), pile = document.getElementById("pile");
+  const clipRect = document.getElementById("snowClipRect");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let range = [560, 120], ticking = false;
+  function layout(){
+    const narrow = innerWidth < 760;
+    svg.setAttribute("preserveAspectRatio", narrow ? "xMidYMax slice" : "xMidYMax meet");
+    const r = svg.getBoundingClientRect();
+    const scale = narrow ? Math.max(r.width / 1600, r.height / 400) : Math.min(r.width / 1600, r.height / 400);
+    const vis = r.width / scale, left = 800 - vis / 2;
+    const right = 800 + vis / 2;
+    const startX = narrow ? right - 600 : 800 - 410 + 60;      // phones: truck rolls in from the right
+    const endX = narrow ? left - 30 : Math.max(left + 20, 80);   // ends at the left edge
+    range = [startX, endX];
+    update();
+  }
+  function update(){
+    ticking = false;
+    let p = 0;
+    if (!still) {
+      const r = track.getBoundingClientRect(), span = track.offsetHeight - innerHeight;
+      p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    }
+    const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const x = range[0] + (range[1] - range[0]) * e;
+    mover.setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
+    const bladeFront = x + 70;
+    clipRect.setAttribute("width", Math.max(0, bladeFront).toFixed(1));
+    const g = 0.8 + 1.3 * e;
+    pile.setAttribute("transform", `translate(80 352) scale(${g.toFixed(3)})`);
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", layout);
+  layout();
+})();
+
 loadLive().catch(() => {});
 try { if (localStorage.getItem("lang") === "fr") applyLang("fr"); } catch(e) {}
 }
