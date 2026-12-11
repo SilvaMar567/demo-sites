@@ -18,9 +18,9 @@ SAMPLE_PLACE = {
     ] + [{"open": {"day": 6, "hour": 7, "minute": 0}, "close": {"day": 6, "hour": 17, "minute": 0}}]},
 }
 SAMPLE_DATA = {"reviews": [
-    {"rating": 5, "author": "Sample reviewer A", "when": "2 weeks ago", "text": "Sample review: driveway was clear before 7 am after the big storm, and they came back for the city snowbank."},
-    {"rating": 5, "author": "Sample reviewer B", "when": "a month ago", "text": "Sample review: easy to set up a seasonal contract by text. Friendly crew."},
-    {"rating": 4, "author": "Sample reviewer C", "when": "2 months ago", "text": "Sample review: reliable all last winter. Salted our steps without being asked."},
+    {"rating": 5, "author": "Sample reviewer A", "when": "2 weeks ago", "text": "Driveway was clear before 7 am after the big storm, and they came back for the city snowbank."},
+    {"rating": 5, "author": "Sample reviewer B", "when": "a month ago", "text": "Easy to set up a seasonal contract by text. Friendly crew."},
+    {"rating": 4, "author": "Sample reviewer C", "when": "2 months ago", "text": "Reliable all last winter. Salted our steps without being asked."},
 ]}
 
 if __name__ == "__main__":
