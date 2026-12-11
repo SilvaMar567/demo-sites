@@ -44,7 +44,7 @@ p{margin:0 0 1rem}
 /* Glass dock */
 .dockwrap{position:sticky;top:12px;height:0;z-index:50}
 .dock{display:flex;align-items:center;gap:1.4rem;width:max-content;max-width:calc(100% - 1.5rem);margin:0 auto;position:relative;top:12px;padding:.45rem .5rem .45rem 1.2rem;border-radius:999px;
-  background:rgba(14,34,56,.52);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  background:rgba(14,34,56,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
   border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px -12px rgba(0,0,0,.5);color:#fff}
 .dock .logo{font:800 1.2rem/1 var(--display);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16rem}
 .dock nav{display:flex;gap:1.1rem;font-size:.95rem}
@@ -177,6 +177,54 @@ summary::after{content:"";position:absolute;right:.5rem;top:50%;width:11px;heigh
 details[open] summary::after{transform:translateY(-25%) rotate(-135deg)}
 details p{color:var(--muted);max-width:62ch}
 
+/* Quote form */
+.quote{padding:clamp(3.5rem,8vw,6rem) 0;background:#fff;border-top:1px solid var(--rule)}
+.q-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.q-side{position:sticky;top:96px}
+.q-side .lede{color:var(--muted);max-width:38ch}
+.q-progress{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.15rem}
+.q-progress li{display:flex;align-items:center;gap:.7rem;padding:.45rem 0;color:#8A9DB0;font-weight:500}
+.q-progress li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none}
+.q-progress li.done{color:var(--navy)}
+.q-progress li.done::before{background:var(--navy);border-color:var(--navy)}
+.q-progress li.now{color:var(--navy);font-weight:700}
+.q-progress li.now::before{background:var(--amber);border-color:var(--amber)}
+#qf fieldset{border:0;margin:0 0 1.9rem;padding:0;min-width:0}
+#qf legend{font:700 1.4rem/1.2 var(--display);margin-bottom:.8rem;padding:0}
+#qf .hint{color:var(--muted);font-size:.92rem;margin:-.4rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:48px;padding:.6rem 1rem;border:1.5px solid #C5D5E1;border-radius:8px;font-weight:500;background:#fff;cursor:pointer}
+.opt input:checked+span{border-color:var(--navy);background:var(--navy);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.field{display:grid;gap:.35rem;margin-bottom:1rem}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);padding:.75rem .85rem;border:1.5px solid #C5D5E1;border-radius:8px;background:#fff;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--amber);outline-offset:1px;border-color:var(--navy)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.err{color:#B3261E;font-weight:600;font-size:.92rem;margin:.25rem 0 1rem;min-height:1.2em}
+.q-nav{display:flex;gap:.75rem;align-items:center;margin-top:.5rem}
+.q-nav .back{background:none;border:0;color:var(--muted);font:600 1rem var(--body);cursor:pointer;padding:.6rem .2rem;min-height:44px}
+.cal{max-width:440px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;font:700 1.15rem var(--display)}
+.cal-head button{width:44px;height:44px;border:1.5px solid #C5D5E1;border-radius:8px;background:#fff;color:var(--navy);font:600 1.4rem/1 var(--body);cursor:pointer;padding:0}
+.cal-head button:disabled{opacity:.35;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.cal-grid .dow{font-size:.78rem;color:var(--muted);text-align:center;padding-bottom:.2rem}
+.cal-grid button{aspect-ratio:1;min-height:40px;border:1.5px solid #C5D5E1;border-radius:8px;background:#fff;font:600 .95rem var(--body);color:var(--ink);cursor:pointer}
+.cal-grid button:disabled{border-color:transparent;color:#B7C5D1;cursor:not-allowed;background:none;text-decoration:line-through}
+.cal-grid button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cal-grid .blank{visibility:hidden}
+.sum{margin:0 0 1.5rem;display:grid;grid-template-columns:minmax(0,11rem) 1fr;border-top:1px solid var(--rule)}
+.sum dt,.sum dd{margin:0;padding:.6rem 0;border-bottom:1px solid var(--rule)}
+.sum dt{color:var(--muted)}
+.sum dd{font-weight:500}
+.q-note{font-size:.9rem;color:var(--muted);margin-top:1rem;max-width:60ch}
+.done-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+@media (max-width:860px){.q-grid{grid-template-columns:1fr}.q-side{position:static}.q-progress{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:1.25rem}.q-progress li{font-size:.85rem;padding:0}}
+@media (max-width:520px){.row2{grid-template-columns:1fr}.sum{grid-template-columns:1fr}.sum dt{border-bottom:0;padding-bottom:0}}
+
 /* Contact */
 .contact{background:var(--night);color:#fff;padding:clamp(3.5rem,8vw,6rem) 0}
 .contact .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
@@ -218,6 +266,7 @@ details p{color:var(--muted);max-width:62ch}
     <nav aria-label="Sections">
       <a href="#services" data-i18n="navServices">Services</a>
       <a href="#area" data-i18n="navArea">Area</a>
+      <a href="#quote" data-i18n="navQuote">Quote</a>
       <a href="#contact" data-i18n="navHours">Hours</a>
     </nav>
     <button class="lang" type="button" id="lang" aria-label="Français">FR</button>
@@ -394,6 +443,17 @@ details p{color:var(--muted);max-width:62ch}
   </div>
 </section>
 
+<section class="quote" id="quote" aria-labelledby="q-h">
+  <div class="wrap q-grid">
+    <div class="q-side">
+      <h2 id="q-h" data-i18n="qH">Get a snow removal quote</h2>
+      <p class="lede" data-i18n="qLede">Five quick questions, the same ones {{ name }} would ask on the phone. Pick a time for an in-person quote if you'd like one.</p>
+      <ol class="q-progress" id="qProgress" aria-label="Form progress"></ol>
+    </div>
+    <form id="qf" novalidate aria-live="polite"></form>
+  </div>
+</section>
+
 <section class="contact" id="contact" aria-labelledby="ct-h">
   <div class="wrap">
     <div>
@@ -430,7 +490,7 @@ details p{color:var(--muted);max-width:62ch}
 
 <script>
 {
-const BIZ = {{ {"name": name, "area": area, "near": nearby[:2], "placeId": place_id, "brand": brand.name, "brandPhone": brand.phone_display, "brandTel": brand.phone_tel} | tojson }};
+const BIZ = {{ {"name": name, "area": area, "near": nearby[:2], "openDays": open_days, "phone": phone_display, "tel": phone_tel, "placeId": place_id, "brand": brand.name, "brandPhone": brand.phone_display, "brandTel": brand.phone_tel} | tojson }};
 const KEY = {{ browser_key | tojson }};
 const PREVIEW = {{ preview_json | safe if preview_json else "null" }};
 const n = BIZ.name, a = BIZ.area;
@@ -439,7 +499,7 @@ const T = {
   en: {
     concept: `<strong>Concept website</strong> prepared by ${BIZ.brand}. Not affiliated with ${n}.`,
     conceptCta: `Like it? Call ${BIZ.brandPhone}`,
-    navServices: "Services", navArea: "Area", navHours: "Hours", call: "Call now", text: "Text for a quote", textShort: "Text", callText: "Call or text",
+    navServices: "Services", navArea: "Area", navQuote: "Quote", navHours: "Hours", call: "Call now", text: "Text for a quote", textShort: "Text", callText: "Call or text",
     heroH: "Snow removal", specTl: "Driveways, walkways and lots", onGoogle: "on Google", reviewsN: c => `${c} reviews`,
     seasonalB: "Seasonal contracts", seasonalS: "Ask for a price for the winter", hoursB: "Hours", callHours: "Call for hours", open247: "Open 24/7",
     intro: `${n} clears driveways, walkways and parking lots in ${a}${near({prefix: "and nearby", join: "and"})}, all winter long.`,
@@ -464,14 +524,14 @@ const T = {
     q2: "How do seasonal contracts work?", a2: "You pay one price for the winter, often split into a few payments, and the crew comes out whenever snow passes the amount in your plan.",
     q3: "Do you clear the snowbank the city plow leaves?", a3: "Many Ottawa plans include clearing the bank at the end of the driveway. Ask when you call.",
     q4: "Do you cover my street?", a4: `${n} is based in ${a}. Call or text your address to check.`,
-    ctH: "Get on the route before the next storm", gbp: "View on Google Maps",
+    ctH: "Get on the route before the next storm", gbp: "View on Google Maps", qH: "Get a snow removal quote", qLede: `Five quick questions, the same ones ${n} would ask on the phone. Pick a time for an in-person quote if you'd like one.`,
     footConcept: `Concept website by ${BIZ.brand}, not affiliated with ${n}. <a href="tel:${BIZ.brandTel}">${BIZ.brandPhone}</a>`,
     langBtn: "FR", langLabel: "Français", previewNote: "Sample reviews for this preview only. Real demo sites show the business's own Google reviews."
   },
   fr: {
     concept: `<strong>Site Web conceptuel</strong> préparé par ${BIZ.brand}. Aucune affiliation avec ${n}.`,
     conceptCta: `Vous l'aimez? Appelez le ${BIZ.brandPhone}`,
-    navServices: "Services", navArea: "Secteur", navHours: "Heures", call: "Appeler", text: "Texto pour une soumission", textShort: "Texto", callText: "Appelez ou textez",
+    navServices: "Services", navArea: "Secteur", navQuote: "Soumission", navHours: "Heures", call: "Appeler", text: "Texto pour une soumission", textShort: "Texto", callText: "Appelez ou textez",
     heroH: "Déneigement", specTl: "Entrées, trottoirs et stationnements", onGoogle: "sur Google", reviewsN: c => `${c} avis`,
     seasonalB: "Contrats saisonniers", seasonalS: "Demandez un prix pour l'hiver", hoursB: "Heures", callHours: "Appelez pour les heures", open247: "Ouvert 24 h sur 24, 7 j sur 7",
     intro: `${n} déneige les entrées, trottoirs et stationnements à ${a}${near({prefix: "et à proximité, à", join: "et à"})}, tout l'hiver.`,
@@ -496,7 +556,7 @@ const T = {
     q2: "Comment fonctionnent les contrats saisonniers?", a2: "Vous payez un seul prix pour l'hiver, souvent en quelques versements, et l'équipe passe chaque fois que la neige dépasse la quantité prévue.",
     q3: "Dégagez-vous le banc de neige laissé par la charrue de la ville?", a3: "Plusieurs forfaits à Ottawa incluent le dégagement du banc au bout de l'entrée. Demandez-le lors de votre appel.",
     q4: "Desservez-vous ma rue?", a4: `${n} est basée à ${a}. Appelez ou textez votre adresse pour vérifier.`,
-    ctH: "Inscrivez-vous avant la prochaine tempête", gbp: "Voir dans Google Maps",
+    ctH: "Inscrivez-vous avant la prochaine tempête", gbp: "Voir dans Google Maps", qH: "Obtenir une soumission de déneigement", qLede: `Cinq questions rapides, les mêmes que ${n} poserait au téléphone. Choisissez un moment pour une soumission en personne si vous le souhaitez.`,
     footConcept: `Site conceptuel par ${BIZ.brand}, aucune affiliation avec ${n}. <a href="tel:${BIZ.brandTel}">${BIZ.brandPhone}</a>`,
     langBtn: "EN", langLabel: "English", previewNote: "Avis fictifs pour cet aperçu seulement. Les vrais sites affichent les avis Google de chaque entreprise."
   }
@@ -562,6 +622,7 @@ function applyLang(l){
   document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[l]; });
   const b = document.getElementById("lang"); b.textContent = t.langBtn; b.setAttribute("aria-label", t.langLabel);
   renderReviews();
+  window.__renderQuote && window.__renderQuote();
   try { localStorage.setItem("lang", l); } catch(e) {}
 }
 document.getElementById("lang").addEventListener("click", () => applyLang(lang === "en" ? "fr" : "en"));
@@ -633,6 +694,148 @@ async function loadLive(){
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener("resize", layout);
   layout();
+})();
+
+// Quote form: five steps, a calendar for an in-person visit, and a text message to the business at the end.
+(() => {
+  const F = document.getElementById("qf"), P = document.getElementById("qProgress");
+  const L = {
+    en: {
+      steps: ["Your property", "What you need", "In-person quote", "Address and contact", "Review and send"],
+      prop: "What kind of property is it?", propO: ["House", "Townhouse", "Business or parking lot", "Condo or multi-unit"],
+      size: "How big is the driveway or lot?", sizeO: ["1 car", "2 cars", "3 to 4 cars", "Long or rural (5+ cars)", "Commercial lot"],
+      surf: "What's the surface?", surfH: "Interlock and gravel need a different blade setting.", surfO: ["Asphalt", "Interlock", "Gravel", "Not sure"],
+      svc: "What should be cleared?", svcH: "Pick all that apply.", svcO: ["Driveway", "Walkway and steps", "City snowbank at the end of the driveway", "Salting or sanding", "Roof"],
+      plan: "Which plan do you want?", planO: ["Seasonal contract", "Per visit, when I call", "One-time cleanup"],
+      start: "When should they come out?", startO: ["After 2 to 3 cm", "After 5 cm", "Only after big storms (10 cm+)"],
+      leave: "What time do you leave in the morning?", leaveO: ["Before 6 am", "6 to 7 am", "7 to 8 am", "After 8 am", "It varies"],
+      visit: "Pick a day for an in-person quote", visitH: `Days ${n} is closed are greyed out. They'll confirm the exact time.`,
+      slot: "Time of day", slotO: ["Morning", "Afternoon", "Evening"], noVisit: "No visit needed, quote me by phone",
+      addr: "Street address", postal: "Postal code", name: "Your name", phone: "Your phone", pref: "How should they reach you?", prefO: ["Text", "Call", "Email"],
+      email: "Email (optional)", notes: "Anything else? (steep driveway, parked cars, gate code)",
+      next: "Next", back: "Back", review: "Review my answers",
+      sumT: "Here's your request", sendSms: `Text this to ${n}`, call: `Call ${BIZ.phone}`, copy: "Copy my answers", copied: "Copied",
+      note: `This is a concept website, so the form doesn't send anything on its own. "Text this" opens your messages with your answers ready to send to ${n}.`,
+      errReq: "Please answer the questions above to continue.", errPhone: "Please enter a 10-digit phone number.", errVisit: "Pick a day and a time of day, or choose a phone quote.",
+      sumK: { prop: "Property", size: "Size", surf: "Surface", svc: "Clear", plan: "Plan", start: "Come out", leave: "Leave by", visit: "In-person quote", addr: "Address", who: "Contact", notes: "Notes" },
+      smsHi: `Hi ${n}, I'd like a snow removal quote.`, byPhone: "By phone", dows: ["S","M","T","W","T","F","S"], locale: "en-CA"
+    },
+    fr: {
+      steps: ["Votre propriété", "Vos besoins", "Soumission en personne", "Adresse et coordonnées", "Vérifier et envoyer"],
+      prop: "Quel type de propriété?", propO: ["Maison", "Maison en rangée", "Commerce ou stationnement", "Condo ou immeuble"],
+      size: "Quelle est la taille de l'entrée ou du stationnement?", sizeO: ["1 voiture", "2 voitures", "3 ou 4 voitures", "Longue ou rurale (5+)", "Stationnement commercial"],
+      surf: "Quelle est la surface?", surfH: "Le pavé uni et le gravier demandent un autre réglage de lame.", surfO: ["Asphalte", "Pavé uni", "Gravier", "Je ne sais pas"],
+      svc: "Que faut-il déneiger?", svcH: "Choisissez tout ce qui s'applique.", svcO: ["Entrée", "Allée et marches", "Banc de neige de la ville au bout de l'entrée", "Salage ou sablage", "Toit"],
+      plan: "Quel forfait voulez-vous?", planO: ["Contrat saisonnier", "À la visite, sur appel", "Nettoyage unique"],
+      start: "Quand doivent-ils passer?", startO: ["Après 2 à 3 cm", "Après 5 cm", "Seulement après les grosses tempêtes (10 cm+)"],
+      leave: "À quelle heure partez-vous le matin?", leaveO: ["Avant 6 h", "6 h à 7 h", "7 h à 8 h", "Après 8 h", "Ça varie"],
+      visit: "Choisissez une journée pour une soumission en personne", visitH: `Les jours de fermeture de ${n} sont grisés. L'heure exacte sera confirmée.`,
+      slot: "Moment de la journée", slotO: ["Matin", "Après-midi", "Soir"], noVisit: "Pas de visite, soumission par téléphone",
+      addr: "Adresse", postal: "Code postal", name: "Votre nom", phone: "Votre téléphone", pref: "Comment vous joindre?", prefO: ["Texto", "Appel", "Courriel"],
+      email: "Courriel (facultatif)", notes: "Autre chose? (entrée en pente, voitures stationnées, code de barrière)",
+      next: "Suivant", back: "Retour", review: "Vérifier mes réponses",
+      sumT: "Voici votre demande", sendSms: `Texter à ${n}`, call: `Appeler le ${BIZ.phone}`, copy: "Copier mes réponses", copied: "Copié",
+      note: `Ceci est un site conceptuel : le formulaire n'envoie rien par lui-même. « Texter » ouvre vos messages avec vos réponses, prêtes à envoyer à ${n}.`,
+      errReq: "Veuillez répondre aux questions ci-dessus pour continuer.", errPhone: "Veuillez entrer un numéro à 10 chiffres.", errVisit: "Choisissez une journée et un moment, ou une soumission par téléphone.",
+      sumK: { prop: "Propriété", size: "Taille", surf: "Surface", svc: "À déneiger", plan: "Forfait", start: "Passage", leave: "Départ", visit: "Soumission en personne", addr: "Adresse", who: "Coordonnées", notes: "Notes" },
+      smsHi: `Bonjour ${n}, j'aimerais une soumission de déneigement.`, byPhone: "Par téléphone", dows: ["D","L","M","M","J","V","S"], locale: "fr-CA"
+    }
+  };
+  const D = { prop: -1, size: -1, surf: -1, svc: [], plan: -1, start: -1, leave: -1, day: null, slot: -1, noVisit: false,
+              addr: "", postal: "", name: "", phone: "", pref: 0, email: "", notes: "" };
+  let step = 0, err = "", monthOffset = 0;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const lastDay = new Date(today); lastDay.setDate(today.getDate() + 28);
+
+  const radios = (key, opts, multi) => `<div class="opts">${opts.map((o, i) => `<label class="opt"><input type="${multi ? "checkbox" : "radio"}" name="${key}" value="${i}" ${multi ? (D[key].includes(i) ? "checked" : "") : (D[key] === i ? "checked" : "")}><span>${esc(o)}</span></label>`).join("")}</div>`;
+  const fs = (legend, body, hint) => `<fieldset><legend>${esc(legend)}</legend>${hint ? `<p class="hint">${esc(hint)}</p>` : ""}${body}</fieldset>`;
+  const field = (key, label, type = "text", extra = "") => `<div class="field"><label for="f_${key}">${esc(label)}</label><input id="f_${key}" name="${key}" type="${type}" value="${esc(D[key])}" ${extra}></div>`;
+
+  function calendar(t){
+    const base = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
+    const title = base.toLocaleDateString(t.locale, { month: "long", year: "numeric" });
+    const canPrev = monthOffset > 0, canNext = new Date(base.getFullYear(), base.getMonth() + 1, 1) <= lastDay;
+    const days = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+    let cells = t.dows.map(d => `<span class="dow" aria-hidden="true">${d}</span>`).join("");
+    cells += `<span class="blank"></span>`.repeat(base.getDay());
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(base.getFullYear(), base.getMonth(), d);
+      const ok = dt > today && dt <= lastDay && BIZ.openDays.includes(dt.getDay()) && !D.noVisit;
+      const sel = D.day && dt.getTime() === D.day.getTime();
+      cells += `<button type="button" data-day="${dt.getTime()}" ${ok ? "" : "disabled"} aria-pressed="${!!sel}" aria-label="${esc(dt.toLocaleDateString(t.locale, { weekday: "long", month: "long", day: "numeric" }))}">${d}</button>`;
+    }
+    return `<div class="cal"><div class="cal-head"><button type="button" class="back" data-month="-1" ${canPrev ? "" : "disabled"} aria-label="Previous month">‹</button><span>${esc(title)}</span><button type="button" class="back" data-month="1" ${canNext ? "" : "disabled"} aria-label="Next month">›</button></div><div class="cal-grid">${cells}</div></div>`;
+  }
+
+  function summary(t){
+    const pick = (k, o) => D[k] >= 0 ? o[D[k]] : "—";
+    const visit = D.noVisit ? t.noVisit : `${D.day.toLocaleDateString(t.locale, { weekday: "long", month: "long", day: "numeric" })}, ${t.slotO[D.slot]}`;
+    return [
+      [t.sumK.prop, pick("prop", t.propO)], [t.sumK.size, pick("size", t.sizeO)], [t.sumK.surf, pick("surf", t.surfO)],
+      [t.sumK.svc, D.svc.map(i => t.svcO[i]).join(", ")], [t.sumK.plan, pick("plan", t.planO)], [t.sumK.start, pick("start", t.startO)],
+      [t.sumK.leave, pick("leave", t.leaveO)], [t.sumK.visit, visit], [t.sumK.addr, `${D.addr}${D.postal ? ", " + D.postal.toUpperCase() : ""}`],
+      [t.sumK.who, `${D.name}, ${D.phone} (${t.prefO[D.pref]})${D.email ? ", " + D.email : ""}`], ...(D.notes ? [[t.sumK.notes, D.notes]] : [])
+    ];
+  }
+
+  function render(){
+    const t = L[lang];
+    P.innerHTML = t.steps.map((s, i) => `<li class="${i < step ? "done" : i === step ? "now" : ""}" ${i === step ? 'aria-current="step"' : ""}>${esc(s)}</li>`).join("");
+    let h = "";
+    if (step === 0) h = fs(t.prop, radios("prop", t.propO)) + fs(t.size, radios("size", t.sizeO)) + fs(t.surf, radios("surf", t.surfO), t.surfH);
+    if (step === 1) h = fs(t.svc, radios("svc", t.svcO, true), t.svcH) + fs(t.plan, radios("plan", t.planO)) + fs(t.start, radios("start", t.startO)) + fs(t.leave, radios("leave", t.leaveO));
+    if (step === 2) h = fs(t.visit, calendar(t), t.visitH) + fs(t.slot, radios("slot", t.slotO)) +
+      `<label class="opt"><input type="checkbox" name="noVisit" ${D.noVisit ? "checked" : ""}><span>${esc(t.noVisit)}</span></label>`;
+    if (step === 3) h = `<div class="row2">${field("addr", t.addr, "text", 'autocomplete="street-address"')}${field("postal", t.postal, "text", 'autocomplete="postal-code" maxlength="7"')}</div>
+      <div class="row2">${field("name", t.name, "text", 'autocomplete="name"')}${field("phone", t.phone, "tel", 'autocomplete="tel"')}</div>
+      ${fs(t.pref, radios("pref", t.prefO))}${field("email", t.email, "email", 'autocomplete="email"')}
+      <div class="field"><label for="f_notes">${esc(t.notes)}</label><textarea id="f_notes" name="notes" rows="3">${esc(D.notes)}</textarea></div>`;
+    if (step === 4) {
+      const rows = summary(t);
+      const body = [t.smsHi, ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n");
+      h = `<fieldset><legend>${esc(t.sumT)}</legend><dl class="sum">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        <div class="done-actions"><a class="btn btn-amber" href="sms:${BIZ.tel}?&body=${encodeURIComponent(body)}">${esc(t.sendSms)}</a>
+        <a class="btn btn-line" href="tel:${BIZ.tel}">${esc(t.call)}</a>
+        <button type="button" class="btn btn-line" id="qCopy">${esc(t.copy)}</button></div>
+        <p class="q-note">${esc(t.note)}</p></fieldset>`;
+      F.dataset.body = body;
+    }
+    h += `<p class="err" role="alert">${esc(err)}</p><div class="q-nav">${step < 4 ? `<button type="submit" class="btn btn-amber">${esc(step === 3 ? t.review : t.next)}</button>` : ""}${step > 0 ? `<button type="button" class="back" id="qBack">${esc(t.back)}</button>` : ""}</div>`;
+    F.innerHTML = h;
+  }
+
+  function collect(){
+    F.querySelectorAll("input,textarea").forEach(el => {
+      if (el.name === "svc") { D.svc = [...F.querySelectorAll('input[name="svc"]:checked')].map(x => +x.value); }
+      else if (el.name === "noVisit") { D.noVisit = el.checked; }
+      else if (el.type === "radio") { if (el.checked) D[el.name] = +el.value; }
+      else if (el.name in D) { D[el.name] = el.value.trim(); }
+    });
+  }
+  function valid(){
+    const t = L[lang];
+    if (step === 0 && (D.prop < 0 || D.size < 0)) return t.errReq;
+    if (step === 1 && (!D.svc.length || D.plan < 0)) return t.errReq;
+    if (step === 2 && !D.noVisit && (!D.day || D.slot < 0)) return t.errVisit;
+    if (step === 3) { if (!D.addr || !D.name) return t.errReq; if (D.phone.replace(/\D/g, "").replace(/^1/, "").length !== 10) return t.errPhone; }
+    return "";
+  }
+  F.addEventListener("change", collect);
+  F.addEventListener("input", e => { if (e.target.matches("input[type=text],input[type=tel],input[type=email],textarea")) collect(); });
+  F.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.day) { collect(); D.day = new Date(+b.dataset.day); err = ""; render(); F.querySelector(`[data-day="${b.dataset.day}"]`)?.focus(); }
+    else if (b.dataset.month) { collect(); monthOffset += +b.dataset.month; render(); }
+    else if (b.id === "qBack") { collect(); err = ""; step--; render(); F.querySelector("legend")?.scrollIntoView({ block: "nearest" }); }
+    else if (b.id === "qCopy") { navigator.clipboard?.writeText(F.dataset.body || "").then(() => { b.textContent = L[lang].copied; }).catch(() => {}); }
+  });
+  F.addEventListener("change", e => { if (e.target.name === "noVisit") { if (D.noVisit) { D.day = null; D.slot = -1; } render(); } });
+  F.addEventListener("submit", e => {
+    e.preventDefault(); collect(); err = valid(); if (!err) step++;
+    render(); if (!err) document.getElementById("quote").scrollIntoView({ block: "start" });
+  });
+  window.__renderQuote = render;
+  render();
 })();
 
 loadLive().catch(() => {});
