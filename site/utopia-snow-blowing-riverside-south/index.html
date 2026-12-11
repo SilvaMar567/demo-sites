@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Utopia Snow Blowing | Snow removal in Riverside South, Ottawa</title>
+<meta name="description" content="Concept website for Utopia Snow Blowing, prepared by Ottawa Web SEO. Not affiliated with Utopia Snow Blowing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One family (Barlow: condensed for display, regular for reading).
+   One subject: a plow truck lit like a studio shot, standing in front of the headline.
+   Colour: night navy and ice from an Ottawa winter; amber only where a plow would have it (blade, beacon, call buttons). */
+:root{
+  --night:#081626; --navy:#0E2238; --navy-2:#16314F; --ice:#CFE8F6; --frost:#E9F3FA; --snow:#F6FAFC;
+  --ink:#0E2238; --muted:#50677D; --rule:#D3E0EA; --amber:#F2B134; --amber-dk:#D6981D;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:400 1.0625rem/1.6 var(--body);color:var(--ink);background:var(--snow);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:800;text-wrap:balance;margin-bottom:.9rem}
+h3{font-size:1.5rem;font-weight:700;letter-spacing:0}
+p{margin:0 0 1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;font:700 1.15rem/1 var(--display);letter-spacing:.02em;text-decoration:none;padding:.8rem 1.3rem;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+.btn-amber{background:var(--amber);color:var(--night)}
+.btn-amber:hover{background:var(--amber-dk)}
+.btn-line{border-color:currentColor;background:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.hero-track{height:auto}.hero{position:relative}}
+[hidden]{display:none!important}
+
+/* Concept banner: kept on purpose. It's the honest disclosure that this is a pitch, not the owner's site. */
+.concept{background:var(--ice);color:var(--navy);font-size:.9rem;padding:.55rem 0;position:relative;z-index:60}
+.concept .wrap{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;justify-content:space-between}
+.concept a{font-weight:600}
+
+/* Glass dock */
+.dockwrap{position:sticky;top:12px;height:0;z-index:50}
+.dock{display:flex;align-items:center;gap:1.4rem;width:max-content;max-width:calc(100% - 1.5rem);margin:0 auto;position:relative;top:12px;padding:.45rem .5rem .45rem 1.2rem;border-radius:999px;
+  background:rgba(14,34,56,.72);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 30px -12px rgba(0,0,0,.5);color:#fff}
+.dock .logo{font:800 1.2rem/1 var(--display);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16rem}
+.dock nav{display:flex;gap:1.1rem;font-size:.95rem}
+.dock nav a{text-decoration:none;opacity:.85}
+.dock nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.dock .lang{background:none;border:0;color:var(--ice);font:600 .85rem var(--body);cursor:pointer;padding:.4rem;min-height:40px}
+.dock .btn{min-height:42px;padding:.55rem 1rem;border-radius:999px;font-size:1.05rem;white-space:nowrap}
+
+/* Hero: studio sweep. Night backdrop, a snow floor, one key light from the upper left. */
+.hero-track{position:relative;height:175vh}
+.hero{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(120% 70% at 18% 0%,rgba(207,232,246,.10),transparent 60%),
+    linear-gradient(180deg,var(--night) 0%,var(--navy) 52%,#1D3A5A 66%,#B9D3E4 67.5%,#E3EEF5 74%,var(--snow) 100%)}
+.hero h1{position:absolute;left:50%;top:39%;transform:translateX(-50%);width:max-content;max-width:none;text-align:center;z-index:1;padding:0 .04em;
+  font-size:clamp(5rem,20vw,19rem);font-weight:800;line-height:.82;letter-spacing:-.035em;white-space:nowrap;
+  color:var(--frost);background:linear-gradient(100deg,var(--frost) 42%,#fff 50%,var(--frost) 58%) 100% 0/260% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sweep 2.8s cubic-bezier(.4,0,.2,1) .5s 1 both}
+@keyframes sweep{from{background-position:100% 0}to{background-position:0% 0}}
+.stage{position:absolute;left:0;right:0;bottom:9%;z-index:2}
+.stage svg{display:block;width:100%;height:auto;max-height:44vh;overflow:visible}
+.truck{animation:float 7s ease-in-out infinite alternate;transform-box:fill-box}
+.contact-shadow{animation:shadow 7s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes float{to{transform:translateY(-7px)}}
+@keyframes shadow{to{transform:scaleX(.94);opacity:.8}}
+.spec{position:absolute;z-index:3;font-size:.86rem;line-height:1.45;max-width:17rem;letter-spacing:.01em}
+.spec b{display:block;font:700 1.05rem/1.2 var(--display);letter-spacing:.02em}
+.spec a{text-decoration:none}
+.spec.tl{left:clamp(1rem,4vw,3.5rem);top:96px}
+.spec.tr{right:clamp(1rem,4vw,3.5rem);top:96px;text-align:right}
+.spec.bl{left:clamp(1rem,4vw,3.5rem);bottom:clamp(1rem,3vw,2rem);color:var(--navy)}
+.spec.br{right:clamp(1rem,4vw,3.5rem);bottom:clamp(1rem,3vw,2rem);text-align:right;color:var(--navy)}
+.spec.br b{font-size:1.5rem}
+.spec .muted{opacity:.72}
+.spec .stars{color:var(--amber)}
+@media (max-width:760px){
+  .hero-track{height:150vh}
+  .hero{min-height:600px;background:radial-gradient(120% 60% at 18% 0%,rgba(207,232,246,.10),transparent 60%),linear-gradient(180deg,var(--night) 0%,var(--navy) 55%,#1D3A5A 67%,#B9D3E4 68.5%,#E3EEF5 76%,var(--snow) 100%)}
+  .hero h1{white-space:normal;width:100%;font-size:clamp(4.4rem,30vw,10rem);top:37%;line-height:.8}
+  .stage{bottom:11%}
+  .stage svg{width:100%;height:185px;max-height:none}
+  .spec.tl{top:84px}.spec.tr{top:84px}
+  .spec.tr{max-width:44%}.spec.tl{max-width:48%}
+  .dock nav{display:none}
+  .spec.bl{display:none}
+  .dock{gap:.6rem}
+}
+
+/* Intro statement */
+.intro{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.intro .wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:end}
+.intro p.big{font:500 clamp(1.7rem,3.4vw,2.6rem)/1.15 var(--display);letter-spacing:-.005em;margin:0;text-wrap:balance}
+.intro .actions{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:flex-end}
+.intro .btn-line{color:var(--navy)}
+
+/* Services: a ruled list, the way a contractor's rate sheet reads */
+.services{padding:0 0 clamp(3.5rem,8vw,6rem)}
+.svc-list{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:3.5rem;border-top:2px solid var(--navy)}
+.svc-list li{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:1.25rem;padding:1.3rem 0;border-bottom:1px solid var(--rule)}
+.svc-list h3{font-size:1.45rem}
+.svc-list p{margin:0;color:var(--muted)}
+.note{font-size:.9rem;color:var(--muted);margin-top:1.25rem}
+
+/* Seasonal contract: three steps in plain order, no numerals */
+.steps{background:var(--navy);color:#fff;padding:clamp(3.5rem,8vw,6rem) 0}
+.steps .lede{color:#B9CCDC;max-width:52ch}
+.steps ol{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.steps li{padding-top:1.1rem;border-top:1px solid rgba(207,232,246,.3)}
+.steps li p{color:#B9CCDC;margin:.5rem 0 0}
+
+/* Photos */
+.photos{padding:clamp(3.5rem,8vw,6rem) 0 0}
+.ph-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.5rem 2rem}
+.ph-head h2{margin:0}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:.6rem;margin-top:1.75rem}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--frost)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:#7D93A7;font-size:.9rem;text-align:center;padding:1rem;border:1.5px dashed #BCD0DE}
+.ph-empty svg{width:30px;height:30px}
+.credit{position:absolute;left:.5rem;bottom:.5rem;background:rgba(8,22,38,.72);color:#fff;font-size:.72rem;padding:.15rem .45rem;border-radius:4px}
+.credit a{color:#fff}
+.attr{font-size:.85rem;color:var(--muted);margin:0}
+
+/* Reviews: a snowy street, one house per Google review */
+.reviews{background:var(--night);color:#fff;padding:clamp(3.5rem,8vw,6rem) 0;margin-top:clamp(3.5rem,8vw,6rem)}
+.reviews .lede{color:#B9CCDC;margin:0}
+.rv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem 3rem}
+.score{display:flex;align-items:center;gap:1rem}
+.score b{font:800 clamp(3.6rem,7vw,5.5rem)/.85 var(--display);letter-spacing:-.03em}
+.score .stars{color:var(--amber);letter-spacing:.12em}
+.score small{display:block;color:#B9CCDC;font-size:.9rem}
+.street{--hw:clamp(150px,18vw,220px);display:flex;justify-content:center;align-items:flex-end;gap:0;margin:2.5rem 0 0;padding:0 1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  background:linear-gradient(180deg,transparent 0 calc(100% - var(--hw)*.28),#F6FAFC calc(100% - var(--hw)*.28))}
+.house{flex:0 0 auto;width:var(--hw);background:none;border:0;padding:0 0 0;cursor:pointer;position:relative;scroll-snap-align:center;color:inherit}
+.house svg{display:block;width:100%;height:auto}
+.house .pin{position:absolute;left:50%;top:0;transform:translate(-50%,-4px);background:#fff;color:var(--navy);font:700 .95rem/1 var(--display);padding:.35rem .55rem;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.house .pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
+.house[aria-selected="true"] .pin{background:var(--amber)}
+.house[aria-selected="true"] .pin::after{border-top-color:var(--amber)}
+.house .win{fill:#2A4766;transition:fill .3s}
+.house[aria-selected="true"] .win{fill:#FFD98A}
+.house:focus-visible{outline-offset:-4px}
+.rv-card{margin:2rem 0 1rem;max-width:820px}
+.rv-card blockquote{margin:0;font:500 clamp(1.5rem,2.8vw,2.1rem)/1.2 var(--display);text-wrap:pretty}
+.rv-card .rv-stars{color:var(--amber);letter-spacing:.12em;margin-bottom:.6rem}
+.rv-who{margin-top:.9rem;color:#B9CCDC;font-size:.95rem}
+.rv-who a{color:#fff;font-weight:600;text-decoration:none}
+.reviews .attr{color:#8FA6BA}
+.reviews .attr a{color:var(--ice)}
+@media (max-width:860px){.street{justify-content:flex-start}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}.gallery figure:first-child{grid-column:span 2;grid-row:auto}}
+
+/* Area */
+.area{background:var(--frost);padding:clamp(3.5rem,8vw,6rem) 0}
+.area .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center}
+.places{font:600 1.35rem/1.35 var(--display);letter-spacing:.01em;margin:1.25rem 0 1.75rem}
+.places strong{color:var(--navy);font-weight:800}
+.map{border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#D9E7F0}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.map-fallback{display:grid;place-items:center;height:100%;text-align:center;padding:2rem;color:var(--muted)}
+
+/* FAQ */
+.faq{padding:clamp(3.5rem,8vw,6rem) 0}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:3rem}
+details{border-bottom:1px solid var(--rule)}
+details:first-child{border-top:1px solid var(--rule)}
+summary{cursor:pointer;list-style:none;padding:1.15rem 2.5rem 1.15rem 0;font:700 1.35rem/1.25 var(--display);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:.5rem;top:50%;width:11px;height:11px;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:translateY(-70%) rotate(45deg)}
+details[open] summary::after{transform:translateY(-25%) rotate(-135deg)}
+details p{color:var(--muted);max-width:62ch}
+
+/* Quote form */
+.quote{padding:clamp(3.5rem,8vw,6rem) 0;background:#fff;border-top:1px solid var(--rule)}
+.q-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.q-side{position:sticky;top:96px}
+.q-side .lede{color:var(--muted);max-width:38ch}
+.q-progress{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.15rem}
+.q-progress li{display:flex;align-items:center;gap:.7rem;padding:.45rem 0;color:#8A9DB0;font-weight:500}
+.q-progress li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none}
+.q-progress li.done{color:var(--navy)}
+.q-progress li.done::before{background:var(--navy);border-color:var(--navy)}
+.q-progress li.now{color:var(--navy);font-weight:700}
+.q-progress li.now::before{background:var(--amber);border-color:var(--amber)}
+#qf fieldset{border:0;margin:0 0 1.9rem;padding:0;min-width:0}
+#qf legend{font:700 1.4rem/1.2 var(--display);margin-bottom:.8rem;padding:0}
+#qf .hint{color:var(--muted);font-size:.92rem;margin:-.4rem 0 .8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:48px;padding:.6rem 1rem;border:1.5px solid #C5D5E1;border-radius:8px;font-weight:500;background:#fff;cursor:pointer}
+.opt input:checked+span{border-color:var(--navy);background:var(--navy);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.field{display:grid;gap:.35rem;margin-bottom:1rem}
+.field label{font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);padding:.75rem .85rem;border:1.5px solid #C5D5E1;border-radius:8px;background:#fff;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--amber);outline-offset:1px;border-color:var(--navy)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.err{color:#B3261E;font-weight:600;font-size:.92rem;margin:.25rem 0 1rem;min-height:1.2em}
+.q-nav{display:flex;gap:.75rem;align-items:center;margin-top:.5rem}
+.q-nav .back{background:none;border:0;color:var(--muted);font:600 1rem var(--body);cursor:pointer;padding:.6rem .2rem;min-height:44px}
+.cal{max-width:440px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;font:700 1.15rem var(--display)}
+.cal-head button{width:44px;height:44px;border:1.5px solid #C5D5E1;border-radius:8px;background:#fff;color:var(--navy);font:600 1.4rem/1 var(--body);cursor:pointer;padding:0}
+.cal-head button:disabled{opacity:.35;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.cal-grid .dow{font-size:.78rem;color:var(--muted);text-align:center;padding-bottom:.2rem}
+.cal-grid button{aspect-ratio:1;min-height:40px;border:1.5px solid #C5D5E1;border-radius:8px;background:#fff;font:600 .95rem var(--body);color:var(--ink);cursor:pointer}
+.cal-grid button:disabled{border-color:transparent;color:#B7C5D1;cursor:not-allowed;background:none;text-decoration:line-through}
+.cal-grid button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cal-grid .blank{visibility:hidden}
+.sum{margin:0 0 1.5rem;display:grid;grid-template-columns:minmax(0,11rem) 1fr;border-top:1px solid var(--rule)}
+.sum dt,.sum dd{margin:0;padding:.6rem 0;border-bottom:1px solid var(--rule)}
+.sum dt{color:var(--muted)}
+.sum dd{font-weight:500}
+.q-note{font-size:.9rem;color:var(--muted);margin-top:1rem;max-width:60ch}
+.done-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+@media (max-width:860px){.q-grid{grid-template-columns:1fr}.q-side{position:static}.q-progress{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:1.25rem}.q-progress li{font-size:.85rem;padding:0}}
+@media (max-width:520px){.row2{grid-template-columns:1fr}.sum{grid-template-columns:1fr}.sum dt{border-bottom:0;padding-bottom:0}}
+
+/* Contact */
+.contact{background:var(--night);color:#fff;padding:clamp(3.5rem,8vw,6rem) 0}
+.contact .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+.contact h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+.phone{display:inline-block;margin:1.5rem 0 1rem;font:800 clamp(2.4rem,6vw,4rem)/1 var(--display);color:var(--amber);text-decoration:none;letter-spacing:-.01em}
+.contact .addr{color:#B9CCDC}
+.contact .addr a{color:var(--ice)}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:.55rem 0;border-bottom:1px solid rgba(207,232,246,.16)}
+.hours td+td{text-align:right;color:#D6E6F2;white-space:nowrap}
+.foot{background:var(--night);color:#8FA6BA;font-size:.88rem;padding:0 0 6rem;border-top:1px solid rgba(207,232,246,.1)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding-top:1.5rem}
+.foot a{color:var(--ice)}
+.callbar{display:none}
+
+@media (max-width:860px){
+  .intro .wrap,.area .wrap,.faq .wrap,.contact .wrap{grid-template-columns:1fr;gap:2rem}
+  .intro .actions{justify-content:flex-start}
+  .svc-list{grid-template-columns:1fr}
+  .steps ol{grid-template-columns:1fr;gap:1.75rem}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(8,22,38,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.12)}
+  .callbar .btn-line{color:#fff}
+}
+@media (max-width:520px){.svc-list li{grid-template-columns:1fr;gap:.25rem}}
+</style>
+</head>
+<body>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span data-i18n="concept"><strong>Concept website</strong> prepared by Ottawa Web SEO. Not affiliated with Utopia Snow Blowing.</span>
+    <a href="tel:+13435809099" data-i18n="conceptCta">Like it? Call 343-580-9099</a>
+  </div>
+</div>
+
+<div class="dockwrap">
+  <div class="dock">
+    <a class="logo" href="#top">Utopia Snow Blowing</a>
+    <nav aria-label="Sections">
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#area" data-i18n="navArea">Area</a>
+      <a href="#quote" data-i18n="navQuote">Quote</a>
+      <a href="#contact" data-i18n="navHours">Hours</a>
+    </nav>
+    <button class="lang" type="button" id="lang" aria-label="Français">FR</button>
+    <a class="btn btn-amber" href="tel:+16132202075" data-i18n="call">Call now</a>
+  </div>
+</div>
+
+<main id="top">
+<div class="hero-track" id="heroTrack">
+<section class="hero" aria-labelledby="h1">
+  <h1 id="h1" data-i18n="heroH">Snow removal</h1>
+
+  <div class="stage" aria-hidden="true">
+    <svg id="stageSvg" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <radialGradient id="cs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0A1A2B" stop-opacity=".62"/><stop offset=".6" stop-color="#0A1A2B" stop-opacity=".22"/><stop offset="1" stop-color="#0A1A2B" stop-opacity="0"/></radialGradient>
+        <linearGradient id="paint" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E3EBF1"/><stop offset="1" stop-color="#9DB0C0"/></linearGradient>
+        <linearGradient id="paintDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7C6D2"/><stop offset="1" stop-color="#7C8FA0"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E9AB8"/><stop offset=".5" stop-color="#1E3A57"/><stop offset="1" stop-color="#0D2136"/></linearGradient>
+        <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD271"/><stop offset=".55" stop-color="#F2B134"/><stop offset="1" stop-color="#B9800F"/></linearGradient>
+        <radialGradient id="tire" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#2A3A4C"/><stop offset="1" stop-color="#070F18"/></radialGradient>
+        <radialGradient id="rim" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#F4F8FB"/><stop offset=".6" stop-color="#A9BBCA"/><stop offset="1" stop-color="#5F7385"/></radialGradient>
+        <linearGradient id="snowpile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DCE9"/></linearGradient>
+      </defs>
+      <rect x="0" y="352" width="1600" height="48" fill="#3B4756"/>
+      <rect x="0" y="352" width="1600" height="3" fill="#5A6878"/>
+      <clipPath id="snowClip"><rect id="snowClipRect" x="0" y="0" width="700" height="400"/></clipPath>
+      <g clip-path="url(#snowClip)"><rect x="0" y="334" width="1600" height="66" fill="url(#snowpile)"/>
+      <path d="M0 334 Q 20 326 40 334 T 80 334 T 120 334 T 160 334 T 200 334 T 240 334 T 280 334 T 320 334 T 360 334 T 400 334 T 440 334 T 480 334 T 520 334 T 560 334 T 600 334 T 640 334 T 680 334 T 720 334 T 760 334 T 800 334 T 840 334 T 880 334 T 920 334 T 960 334 T 1000 334 T 1040 334 T 1080 334 T 1120 334 T 1160 334 T 1200 334 T 1240 334 T 1280 334 T 1320 334 T 1360 334 T 1400 334 T 1440 334 T 1480 334 T 1520 334 T 1560 334 T 1600 334 V 340 H 0 Z" fill="#FFFFFF"/></g>
+      <g id="mover" transform="translate(560 0)">
+        <ellipse class="contact-shadow" cx="420" cy="350" rx="372" ry="14" fill="url(#cs)"/>
+        <g id="pile" transform="translate(80 352) scale(.75)"><path d="M0 0 C-4 -30 -30 -46 -58 -40 C-80 -56 -110 -44 -116 -20 C-132 -18 -140 -6 -142 0 Z" fill="url(#snowpile)"/><path d="M-58 -40 C-70 -46 -86 -44 -96 -34" stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".8"/></g>
+        <g class="truck">
+        <!-- blade + frame -->
+        <path d="M132 262 L186 254 L186 272 L132 282 Z" fill="#33475B"/>
+        <path d="M70 172 C102 200 112 252 96 336 L150 336 L150 170 Z" fill="url(#blade)"/>
+        <path d="M70 172 L150 170 L150 180 L82 182 Z" fill="#FFE3A3" opacity=".8"/>
+        <rect x="92" y="326" width="60" height="12" rx="2" fill="#2A2F36"/>
+        <!-- body -->
+        <path d="M186 296 L186 214 C186 196 196 188 214 186 L330 176 L376 106 C381 98 388 94 398 94 L512 94 C524 94 530 100 530 112 L530 186 L772 186 C784 186 790 192 790 204 L790 288 C790 294 786 298 780 298 L186 298 Z" fill="url(#paint)"/>
+        <path d="M530 186 L772 186 C784 186 790 192 790 204 L790 212 L530 212 Z" fill="#FFFFFF" opacity=".55"/>
+        <path d="M214 186 L330 176 L334 184 L208 194 Z" fill="#FFFFFF" opacity=".7"/>
+        <path d="M376 106 C381 98 388 94 398 94 L512 94 L512 100 L398 100 C390 100 386 104 382 110 Z" fill="#FFFFFF" opacity=".85"/>
+        <path d="M186 262 L790 262 L790 288 C790 294 786 298 780 298 L186 298 Z" fill="url(#paintDark)" opacity=".55"/>
+        <!-- windows -->
+        <path d="M388 112 L438 112 L438 176 L346 176 Z" fill="url(#glass)"/>
+        <path d="M448 112 L514 112 L514 176 L448 176 Z" fill="url(#glass)"/>
+        <path d="M392 116 L412 116 L372 172 L354 172 Z" fill="#FFFFFF" opacity=".22"/>
+        <path d="M452 116 L466 116 L452 140 Z" fill="#FFFFFF" opacity=".18"/>
+        <!-- doors, handle, bed line -->
+        <path d="M440 112 L440 284 M530 112 L530 284" stroke="#8FA3B4" stroke-width="2" fill="none"/>
+        <rect x="496" y="196" width="22" height="5" rx="2.5" fill="#6B7F91"/>
+        <path d="M546 200 L774 200" stroke="#A8B8C6" stroke-width="2"/>
+        <!-- light bar + lamps -->
+        <rect x="414" y="80" width="80" height="14" rx="4" fill="#F2B134"/>
+        <rect x="418" y="82" width="30" height="5" rx="2" fill="#FFE7B0"/>
+        <rect x="188" y="210" width="16" height="22" rx="3" fill="#FFF4D6"/>
+        <rect x="778" y="214" width="10" height="26" rx="2" fill="#C8463A"/>
+        <!-- wheel wells + wheels -->
+        <path d="M222 298 A62 62 0 0 1 346 298 Z" fill="#0D1C2C"/>
+        <path d="M600 298 A62 62 0 0 1 724 298 Z" fill="#0D1C2C"/>
+        <circle cx="284" cy="300" r="52" fill="url(#tire)"/><circle cx="284" cy="300" r="26" fill="url(#rim)"/><circle cx="284" cy="300" r="7" fill="#33475B"/>
+        <circle cx="662" cy="300" r="52" fill="url(#tire)"/><circle cx="662" cy="300" r="26" fill="url(#rim)"/><circle cx="662" cy="300" r="7" fill="#33475B"/>
+      </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="spec tl"><b>Riverside South, Ottawa</b><span class="muted" data-i18n="specTl">Driveways, walkways and lots</span></div>
+  <div class="spec tr">
+    <b data-i18n="seasonalB">Seasonal contracts</b><span class="muted" data-i18n="seasonalS">Ask for a price for the winter</span>
+  </div>
+  <div class="spec bl"><b data-i18n="hoursB">Hours</b><span data-i18n="callHours">Call for hours</span></div>
+  <div class="spec br"><a href="tel:+16132202075"><span data-i18n="callText">Call or text</span><b>(613) 220-2075</b></a></div>
+</section>
+</div>
+
+<section class="intro" aria-label="Introduction">
+  <div class="wrap">
+    <p class="big" data-i18n="intro">Utopia Snow Blowing clears driveways, walkways and parking lots in Riverside South and nearby Barrhaven and Manotick, all winter long.</p>
+    <div class="actions">
+      
+      <a class="btn btn-amber" href="tel:+16132202075"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span data-i18n="call">Call now</span></a>
+      <a class="btn btn-line" href="sms:+16132202075" data-i18n="text">Text for a quote</a>
+      
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <h2 id="svc-h" data-i18n="svcH">What gets cleared</h2>
+    <ul class="svc-list">
+      <li><h3 data-i18n="s1">Driveway plowing</h3><p data-i18n="s1p">Cleared after each snowfall, so you can leave on time.</p></li>
+      <li><h3 data-i18n="s2">Seasonal contracts</h3><p data-i18n="s2p">One price for the winter instead of calling after every storm.</p></li>
+      <li><h3 data-i18n="s3">Walkways and steps</h3><p data-i18n="s3p">Front walks, steps and porches shovelled by hand.</p></li>
+      <li><h3 data-i18n="s4">Salting and de-icing</h3><p data-i18n="s4p">Salt or sand on icy spots to help prevent slips.</p></li>
+      <li><h3 data-i18n="s5">Commercial lots</h3><p data-i18n="s5p">Parking lots and entrances for stores, offices and condos.</p></li>
+      <li><h3 data-i18n="s6">Roof snow removal</h3><p data-i18n="s6p">Heavy snow taken off before it damages the roof.</p></li>
+    </ul>
+    <p class="note" data-i18n="svcNote">These are typical snow removal services in Ottawa. Utopia Snow Blowing confirms its exact list when you call.</p>
+  </div>
+</section>
+
+<section class="steps" aria-labelledby="steps-h">
+  <div class="wrap">
+    <h2 id="steps-h" data-i18n="stepsH">How a seasonal contract works</h2>
+    <p class="lede" data-i18n="stepsLede">Set it up once, in the fall or mid-winter, and the driveway is looked after until spring.</p>
+    <ol>
+      <li><h3 data-i18n="st1">Call or text</h3><p data-i18n="st1p">Share your address and the size of your driveway or lot.</p></li>
+      <li><h3 data-i18n="st2">Pick a plan</h3><p data-i18n="st2p">Choose per-visit service or one price for the season.</p></li>
+      <li><h3 data-i18n="st3">Wake up to a clear driveway</h3><p data-i18n="st3p">The crew comes out when snow reaches the amount set in your plan.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="photos" id="photos" aria-labelledby="ph-h">
+  <div class="wrap">
+    <div class="ph-head">
+      <h2 id="ph-h" data-i18n="phH">On the job</h2>
+      <p class="attr" id="phAttr" data-i18n="phAttr">Photos from Utopia Snow Blowing's Google profile.</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure><figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure><figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure><figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure><figure class="ph-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span data-i18n="phSlot">Photo from their Google profile</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="rv-h" hidden>
+  <div class="wrap">
+    <div class="rv-head">
+      <div>
+        <h2 id="rv-h" data-i18n="rvH">Reviews from around the neighbourhood</h2>
+        <p class="lede" data-i18n="rvLede">Tap a house to read a review left on Google.</p>
+      </div>
+      <div class="score"><b>5.0</b><div><span class="stars" aria-hidden="true">★★★★★</span><small data-i18n-n="reviewsOnGoogle" data-n="1">1 reviews on Google</small></div></div>
+    </div>
+  </div>
+  <div class="street" id="street" role="tablist" aria-label="Reviews"></div>
+  <div class="wrap">
+    <figure class="rv-card" id="rvCard" role="tabpanel" aria-live="polite"></figure>
+    <p class="attr" id="revAttr"><span data-i18n="rvAttr">Houses are drawings. Reviews come from Google.</span> <a href="https://maps.google.com/?cid=2125608783975479559&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" data-i18n="rvAll">Read all reviews</a></p>
+  </div>
+</section>
+
+<section class="area" id="area" aria-labelledby="ar-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ar-h" data-i18n="arH">Serving Riverside South and nearby</h2>
+      <p class="places"><strong>Riverside South</strong>, Barrhaven, Manotick, Nepean, Findlay Creek, Bells Corners</p>
+      <p style="color:var(--muted)" data-i18n="arLede">Call or text your address to check whether your street is on the route.</p>
+      <a class="btn btn-amber" href="tel:+16132202075" data-i18n="checkStreet">Check my street</a>
+    </div>
+    <div class="map">
+      
+      <iframe title="Map of Utopia Snow Blowing" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key=AIzaSyA7C8fvkh7CDcfpN2XFTSNl9GIGR9URU4E&q=place_id:ChIJVVWJ1dnizUwRB_lOVO2tfx0"></iframe>
+      
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h" data-i18n="faqH">Snow removal questions</h2>
+    <div>
+      <details><summary data-i18n="q1">When do you come out after a snowfall?</summary><p data-i18n="a1">Most plans start once a set amount of snow has fallen, often around 5 cm. Ask Utopia Snow Blowing what triggers a visit on their plans.</p></details>
+      <details><summary data-i18n="q2">How do seasonal contracts work?</summary><p data-i18n="a2">You pay one price for the winter, often split into a few payments, and the crew comes out whenever snow passes the amount in your plan.</p></details>
+      <details><summary data-i18n="q3">Do you clear the snowbank the city plow leaves?</summary><p data-i18n="a3">Many Ottawa plans include clearing the bank at the end of the driveway. Ask when you call.</p></details>
+      <details><summary data-i18n="q4">Do you cover my street?</summary><p data-i18n="a4">Utopia Snow Blowing is based in Riverside South. Call or text your address to check.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote" aria-labelledby="q-h">
+  <div class="wrap q-grid">
+    <div class="q-side">
+      <h2 id="q-h" data-i18n="qH">Get a snow removal quote</h2>
+      <p class="lede" data-i18n="qLede">Five quick questions, the same ones Utopia Snow Blowing would ask on the phone. Pick a time for an in-person quote if you'd like one.</p>
+      <ol class="q-progress" id="qProgress" aria-label="Form progress"></ol>
+    </div>
+    <form id="qf" novalidate aria-live="polite"></form>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div>
+      <h2 id="ct-h" data-i18n="ctH">Get on the route before the next storm</h2>
+      <a class="phone" href="tel:+16132202075">(613) 220-2075</a>
+      <p class="addr">55 Barnstone Dr, Nepean, ON K2G 6W3<br><a href="https://maps.google.com/?cid=2125608783975479559&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" data-i18n="gbp">View on Google Maps</a></p>
+    </div>
+    <div>
+      <h3 data-i18n="hoursB" style="margin-bottom:.6rem">Hours</h3>
+      <p data-i18n="callHours">Call for hours</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© Utopia Snow Blowing</span>
+    <span data-i18n="footConcept">Concept website by Ottawa Web SEO, not affiliated with Utopia Snow Blowing. <a href="tel:+13435809099">343-580-9099</a></span>
+  </div>
+</footer>
+
+
+<nav class="callbar" aria-label="Contact">
+  <a class="btn btn-amber" href="tel:+16132202075" data-i18n="call">Call now</a>
+  <a class="btn btn-line" href="sms:+16132202075" data-i18n="textShort">Text</a>
+</nav>
+
+
+<script>
+{
+const BIZ = {"area": "Riverside South", "brand": "Ottawa Web SEO", "brandPhone": "343-580-9099", "brandTel": "+13435809099", "name": "Utopia Snow Blowing", "near": ["Barrhaven", "Manotick"], "openDays": [0, 1, 2, 3, 4, 5, 6], "phone": "(613) 220-2075", "placeId": "ChIJVVWJ1dnizUwRB_lOVO2tfx0", "tel": "+16132202075"};
+const KEY = "AIzaSyA7C8fvkh7CDcfpN2XFTSNl9GIGR9URU4E";
+const PREVIEW = null;
+const n = BIZ.name, a = BIZ.area;
+const near = (and) => BIZ.near.length ? ` ${and.prefix} ${BIZ.near.join(` ${and.join} `)}` : "";
+const T = {
+  en: {
+    concept: `<strong>Concept website</strong> prepared by ${BIZ.brand}. Not affiliated with ${n}.`,
+    conceptCta: `Like it? Call ${BIZ.brandPhone}`,
+    navServices: "Services", navArea: "Area", navQuote: "Quote", navHours: "Hours", call: "Call now", text: "Text for a quote", textShort: "Text", callText: "Call or text",
+    heroH: "Snow removal", specTl: "Driveways, walkways and lots", onGoogle: "on Google", reviewsN: c => `${c} reviews`,
+    seasonalB: "Seasonal contracts", seasonalS: "Ask for a price for the winter", hoursB: "Hours", callHours: "Call for hours", open247: "Open 24/7",
+    intro: `${n} clears driveways, walkways and parking lots in ${a}${near({prefix: "and nearby", join: "and"})}, all winter long.`,
+    svcH: "What gets cleared",
+    s1: "Driveway plowing", s1p: "Cleared after each snowfall, so you can leave on time.",
+    s2: "Seasonal contracts", s2p: "One price for the winter instead of calling after every storm.",
+    s3: "Walkways and steps", s3p: "Front walks, steps and porches shovelled by hand.",
+    s4: "Salting and de-icing", s4p: "Salt or sand on icy spots to help prevent slips.",
+    s5: "Commercial lots", s5p: "Parking lots and entrances for stores, offices and condos.",
+    s6: "Roof snow removal", s6p: "Heavy snow taken off before it damages the roof.",
+    svcNote: `These are typical snow removal services in Ottawa. ${n} confirms its exact list when you call.`,
+    stepsH: "How a seasonal contract works", stepsLede: "Set it up once, in the fall or mid-winter, and the driveway is looked after until spring.",
+    st1: "Call or text", st1p: "Share your address and the size of your driveway or lot.",
+    st2: "Pick a plan", st2p: "Choose per-visit service or one price for the season.",
+    st3: "Wake up to a clear driveway", st3p: "The crew comes out when snow reaches the amount set in your plan.",
+    phH: "On the job", phAttr: `Photos from ${n}'s Google profile.`, phSlot: "Photo from their Google profile", reviewsOnGoogle: c => `${c} reviews on Google`, rvLede: "Tap a house to read a review left on Google.",
+    rvH: "Reviews from around the neighbourhood", rvAttr: "Houses are drawings. Reviews come from Google.", rvAll: "Read all reviews", reviewN: (i, t) => `Review ${i} of ${t}`,
+    arH: `Serving ${a} and nearby`, arLede: "Call or text your address to check whether your street is on the route.", checkStreet: "Check my street",
+    mapPreview: "The live Google map shows here.", openMaps: "Open in Google Maps",
+    faqH: "Snow removal questions",
+    q1: "When do you come out after a snowfall?", a1: `Most plans start once a set amount of snow has fallen, often around 5 cm. Ask ${n} what triggers a visit on their plans.`,
+    q2: "How do seasonal contracts work?", a2: "You pay one price for the winter, often split into a few payments, and the crew comes out whenever snow passes the amount in your plan.",
+    q3: "Do you clear the snowbank the city plow leaves?", a3: "Many Ottawa plans include clearing the bank at the end of the driveway. Ask when you call.",
+    q4: "Do you cover my street?", a4: `${n} is based in ${a}. Call or text your address to check.`,
+    ctH: "Get on the route before the next storm", gbp: "View on Google Maps", qH: "Get a snow removal quote", qLede: `Five quick questions, the same ones ${n} would ask on the phone. Pick a time for an in-person quote if you'd like one.`,
+    footConcept: `Concept website by ${BIZ.brand}, not affiliated with ${n}. <a href="tel:${BIZ.brandTel}">${BIZ.brandPhone}</a>`,
+    langBtn: "FR", langLabel: "Français", previewNote: "Sample reviews for this preview only. Real demo sites show the business's own Google reviews."
+  },
+  fr: {
+    concept: `<strong>Site Web conceptuel</strong> préparé par ${BIZ.brand}. Aucune affiliation avec ${n}.`,
+    conceptCta: `Vous l'aimez? Appelez le ${BIZ.brandPhone}`,
+    navServices: "Services", navArea: "Secteur", navQuote: "Soumission", navHours: "Heures", call: "Appeler", text: "Texto pour une soumission", textShort: "Texto", callText: "Appelez ou textez",
+    heroH: "Déneigement", specTl: "Entrées, trottoirs et stationnements", onGoogle: "sur Google", reviewsN: c => `${c} avis`,
+    seasonalB: "Contrats saisonniers", seasonalS: "Demandez un prix pour l'hiver", hoursB: "Heures", callHours: "Appelez pour les heures", open247: "Ouvert 24 h sur 24, 7 j sur 7",
+    intro: `${n} déneige les entrées, trottoirs et stationnements à ${a}${near({prefix: "et à proximité, à", join: "et à"})}, tout l'hiver.`,
+    svcH: "Ce qui est déneigé",
+    s1: "Déneigement d'entrées", s1p: "Dégagée après chaque chute de neige, pour partir à l'heure.",
+    s2: "Contrats saisonniers", s2p: "Un seul prix pour l'hiver, au lieu d'appeler après chaque tempête.",
+    s3: "Trottoirs et marches", s3p: "Allées, marches et perrons pelletés à la main.",
+    s4: "Salage et déglaçage", s4p: "Sel ou sable sur les plaques de glace pour aider à prévenir les chutes.",
+    s5: "Stationnements commerciaux", s5p: "Stationnements et entrées de commerces, bureaux et condos.",
+    s6: "Déneigement de toitures", s6p: "La neige lourde retirée avant qu'elle endommage le toit.",
+    svcNote: `Ces services sont typiques du déneigement à Ottawa. ${n} confirme sa liste exacte lors de votre appel.`,
+    stepsH: "Comment fonctionne un contrat saisonnier", stepsLede: "Inscrivez-vous une fois, à l'automne ou en plein hiver, et votre entrée est entretenue jusqu'au printemps.",
+    st1: "Appelez ou textez", st1p: "Donnez votre adresse et la taille de votre entrée ou stationnement.",
+    st2: "Choisissez un forfait", st2p: "Service à la visite ou un seul prix pour la saison.",
+    st3: "Réveillez-vous avec une entrée dégagée", st3p: "L'équipe passe quand la neige atteint la quantité prévue à votre forfait.",
+    phH: "Sur le terrain", phAttr: `Photos du profil Google de ${n}.`, phSlot: "Photo de leur profil Google", reviewsOnGoogle: c => `${c} avis sur Google`, rvLede: "Touchez une maison pour lire un avis laissé sur Google.",
+    rvH: "Les avis du voisinage", rvAttr: "Les maisons sont des illustrations. Les avis viennent de Google.", rvAll: "Lire tous les avis", reviewN: (i, t) => `Avis ${i} sur ${t}`,
+    arH: `Au service de ${a} et des environs`, arLede: "Appelez ou textez votre adresse pour savoir si votre rue est sur la route.", checkStreet: "Vérifier ma rue",
+    mapPreview: "La carte Google s'affiche ici.", openMaps: "Ouvrir dans Google Maps",
+    faqH: "Questions sur le déneigement",
+    q1: "Quand passez-vous après une chute de neige?", a1: `La plupart des forfaits commencent après une certaine quantité de neige, souvent environ 5 cm. Demandez à ${n} ce qui déclenche une visite.`,
+    q2: "Comment fonctionnent les contrats saisonniers?", a2: "Vous payez un seul prix pour l'hiver, souvent en quelques versements, et l'équipe passe chaque fois que la neige dépasse la quantité prévue.",
+    q3: "Dégagez-vous le banc de neige laissé par la charrue de la ville?", a3: "Plusieurs forfaits à Ottawa incluent le dégagement du banc au bout de l'entrée. Demandez-le lors de votre appel.",
+    q4: "Desservez-vous ma rue?", a4: `${n} est basée à ${a}. Appelez ou textez votre adresse pour vérifier.`,
+    ctH: "Inscrivez-vous avant la prochaine tempête", gbp: "Voir dans Google Maps", qH: "Obtenir une soumission de déneigement", qLede: `Cinq questions rapides, les mêmes que ${n} poserait au téléphone. Choisissez un moment pour une soumission en personne si vous le souhaitez.`,
+    footConcept: `Site conceptuel par ${BIZ.brand}, aucune affiliation avec ${n}. <a href="tel:${BIZ.brandTel}">${BIZ.brandPhone}</a>`,
+    langBtn: "EN", langLabel: "English", previewNote: "Avis fictifs pour cet aperçu seulement. Les vrais sites affichent les avis Google de chaque entreprise."
+  }
+};
+let lang = "en";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let REVIEWS = [];
+const HOUSES = [
+  {wall:"#8B4A3C", roof:"#2B3440", door:"#1E2A36", trim:"#E9EEF2", type:"gable"},
+  {wall:"#6E8597", roof:"#24303C", door:"#8B4A3C", trim:"#F3F6F8", type:"garage"},
+  {wall:"#D9DDD8", roof:"#3A4450", door:"#2E5A4A", trim:"#FFFFFF", type:"hip"},
+  {wall:"#4E5F52", roof:"#22292F", door:"#C9A15A", trim:"#EEF2EE", type:"gable"},
+  {wall:"#A3685A", roof:"#2E3842", door:"#1E2A36", trim:"#F3F0EC", type:"garage"}
+];
+function houseSvg(h){
+  const roof = h.type === "hip"
+    ? `<path d="M22 92 L60 56 L140 56 L178 92 Z" fill="${h.roof}"/><path d="M22 92 L60 56 L140 56 L178 92" stroke="#fff" stroke-opacity=".9" stroke-width="5" fill="none"/>`
+    : `<path d="M20 96 L100 40 L180 96 Z" fill="${h.roof}"/><path d="M20 96 L100 40 L180 96" stroke="#fff" stroke-opacity=".95" stroke-width="6" fill="none" stroke-linejoin="round"/>`;
+  const garage = h.type === "garage" ? `<rect x="112" y="128" width="54" height="46" fill="${h.trim}"/><path d="M112 140h54M112 152h54M112 164h54" stroke="#C7D2DA" stroke-width="2"/>` : `<rect class="win" x="122" y="118" width="34" height="28" rx="2"/><path d="M139 118v28M122 132h34" stroke="${h.trim}" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 200 230" aria-hidden="true">
+    <rect x="34" y="92" width="132" height="82" fill="${h.wall}"/>
+    <rect x="34" y="92" width="132" height="8" fill="#000" opacity=".12"/>
+    ${roof}
+    <rect x="130" y="34" width="14" height="30" fill="${h.roof}"/><rect x="128" y="30" width="18" height="6" fill="#fff"/>
+    <rect class="win" x="46" y="112" width="34" height="28" rx="2"/><path d="M63 112v28M46 126h34" stroke="${h.trim}" stroke-width="3"/>
+    <rect x="86" y="126" width="22" height="48" fill="${h.door}"/><circle cx="103" cy="152" r="1.8" fill="#F2B134"/>
+    ${garage}
+    <path d="M0 174 H200 V230 H0 Z" fill="#F6FAFC"/>
+    <path d="M84 174 L112 174 L128 230 L70 230 Z" fill="#4A5868"/>
+    <path d="M0 174 C30 168 60 176 84 174 L70 230 H0 Z" fill="#FFFFFF"/><path d="M112 174 C140 170 170 177 200 174 V230 H128 Z" fill="#FFFFFF"/>
+  </svg>`;
+}
+let current = 0;
+function renderReviews(){
+  if (!REVIEWS.length) return;
+  const t = T[lang];
+  const street = document.getElementById("street");
+  street.innerHTML = REVIEWS.map((r, i) => `
+    <button class="house" type="button" role="tab" id="house${i}" aria-selected="${i === current}" aria-controls="rvCard" aria-label="${esc(t.reviewN(i + 1, REVIEWS.length))}">
+      <span class="pin">${"★".repeat(Math.round(r.rating))}</span>${houseSvg(HOUSES[i % HOUSES.length])}
+    </button>`).join("");
+  street.querySelectorAll(".house").forEach((b, i) => {
+    b.addEventListener("click", () => { current = i; renderReviews(); document.getElementById("house" + i).focus(); });
+    b.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault(); current = (current + (e.key === "ArrowRight" ? 1 : REVIEWS.length - 1)) % REVIEWS.length;
+        renderReviews(); const nb = document.getElementById("house" + current); nb.focus(); nb.scrollIntoView({block: "nearest", inline: "center"});
+      }
+    });
+  });
+  const r = REVIEWS[current];
+  document.getElementById("rvCard").innerHTML = `<div class="rv-stars" aria-label="${r.rating} / 5">${"★".repeat(Math.round(r.rating))}${"☆".repeat(5 - Math.round(r.rating))}</div>
+    <blockquote>“${esc(r.text)}”</blockquote>
+    <figcaption class="rv-who">${r.uri ? `<a href="${esc(r.uri)}" target="_blank" rel="noopener">${esc(r.author)}</a>` : esc(r.author)}, ${esc(r.when)}</figcaption>`;
+  if (PREVIEW) document.getElementById("revAttr").textContent = t.previewNote;
+  document.getElementById("reviews").hidden = false;
+}
+function applyLang(l){
+  lang = l; const t = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (typeof v === "string") el.innerHTML = v; });
+  document.querySelectorAll("[data-i18n-n]").forEach(el => { el.textContent = t[el.dataset.i18nN](el.dataset.n); });
+  document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[l]; });
+  const b = document.getElementById("lang"); b.textContent = t.langBtn; b.setAttribute("aria-label", t.langLabel);
+  renderReviews();
+  window.__renderQuote && window.__renderQuote();
+  try { localStorage.setItem("lang", l); } catch(e) {}
+}
+document.getElementById("lang").addEventListener("click", () => applyLang(lang === "en" ? "fr" : "en"));
+function showPhotos(photos){
+  const slots = document.querySelectorAll("#gallery figure");
+  if (!photos.length) { if (!PREVIEW) document.getElementById("photos").hidden = true; return; }
+  photos.slice(0, slots.length).forEach((p, i) => {
+    slots[i].className = "";
+    slots[i].innerHTML = `<img loading="lazy" src="${esc(p.src)}" alt="Photo from ${esc(n)}'s Google profile"><span class="credit">${p.credit}</span>`;
+  });
+  slots.forEach((f, i) => { if (i >= photos.length) f.remove(); });
+}
+async function loadLive(){
+  if (PREVIEW) { REVIEWS = PREVIEW.reviews || []; renderReviews(); showPhotos(PREVIEW.photos || []); return; }
+  if (!KEY) { document.getElementById("photos").hidden = true; return; }
+  await new Promise((res, rej) => {
+    window.__mapsReady = res;
+    const s = document.createElement("script");
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(KEY)}&v=weekly&loading=async&callback=__mapsReady`;
+    s.async = true; s.onerror = rej; document.head.appendChild(s);
+  });
+  const { Place } = await google.maps.importLibrary("places");
+  const place = new Place({ id: BIZ.placeId });
+  await place.fetchFields({ fields: ["reviews", "photos"] });
+  REVIEWS = (place.reviews || []).filter(r => r.rating >= 4 && r.text).slice(0, 5).map(r => ({
+    rating: r.rating, text: r.text, author: r.authorAttribution?.displayName || "Google user", uri: r.authorAttribution?.uri || "", when: r.relativePublishTimeDescription || ""
+  }));
+  renderReviews();
+  showPhotos((place.photos || []).slice(0, 5).map(p => {
+    const at = (p.authorAttributions || [])[0];
+    return { src: p.getURI({ maxWidth: 1100 }), credit: at ? `<a href="${esc(at.uri)}" target="_blank" rel="noopener">${esc(at.displayName)}</a>` : "Google Maps" };
+  }));
+}
+
+// Scroll scene: the plow drives left and clears the driveway as the page scrolls.
+(() => {
+  const track = document.getElementById("heroTrack"), svg = document.getElementById("stageSvg");
+  const mover = document.getElementById("mover"), pile = document.getElementById("pile");
+  const clipRect = document.getElementById("snowClipRect");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let range = [560, 120], ticking = false;
+  function layout(){
+    const narrow = innerWidth < 760;
+    svg.setAttribute("preserveAspectRatio", narrow ? "xMidYMax slice" : "xMidYMax meet");
+    const r = svg.getBoundingClientRect();
+    const scale = narrow ? Math.max(r.width / 1600, r.height / 400) : Math.min(r.width / 1600, r.height / 400);
+    const vis = r.width / scale, left = 800 - vis / 2;
+    const right = 800 + vis / 2;
+    const startX = narrow ? right - 600 : 800 - 410 + 60;      // phones: truck rolls in from the right
+    const endX = narrow ? left - 30 : Math.max(left + 20, 80);   // ends at the left edge
+    range = [startX, endX];
+    update();
+  }
+  function update(){
+    ticking = false;
+    let p = 0;
+    if (!still) {
+      const r = track.getBoundingClientRect(), span = track.offsetHeight - innerHeight;
+      p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    }
+    const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const x = range[0] + (range[1] - range[0]) * e;
+    mover.setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
+    const bladeFront = x + 70;
+    clipRect.setAttribute("width", Math.max(0, bladeFront).toFixed(1));
+    const g = 0.8 + 1.3 * e;
+    pile.setAttribute("transform", `translate(80 352) scale(${g.toFixed(3)})`);
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", layout);
+  layout();
+})();
+
+// Quote form: five steps, a calendar for an in-person visit, and a text message to the business at the end.
+(() => {
+  const F = document.getElementById("qf"), P = document.getElementById("qProgress");
+  const L = {
+    en: {
+      steps: ["Your property", "What you need", "In-person quote", "Address and contact", "Review and send"],
+      prop: "What kind of property is it?", propO: ["House", "Townhouse", "Business or parking lot", "Condo or multi-unit"],
+      size: "How big is the driveway or lot?", sizeO: ["1 car", "2 cars", "3 to 4 cars", "Long or rural (5+ cars)", "Commercial lot"],
+      surf: "What's the surface?", surfH: "Interlock and gravel need a different blade setting.", surfO: ["Asphalt", "Interlock", "Gravel", "Not sure"],
+      svc: "What should be cleared?", svcH: "Pick all that apply.", svcO: ["Driveway", "Walkway and steps", "City snowbank at the end of the driveway", "Salting or sanding", "Roof"],
+      plan: "Which plan do you want?", planO: ["Seasonal contract", "Per visit, when I call", "One-time cleanup"],
+      start: "When should they come out?", startO: ["After 2 to 3 cm", "After 5 cm", "Only after big storms (10 cm+)"],
+      leave: "What time do you leave in the morning?", leaveO: ["Before 6 am", "6 to 7 am", "7 to 8 am", "After 8 am", "It varies"],
+      visit: "Pick a day for an in-person quote", visitH: `Days ${n} is closed are greyed out. They'll confirm the exact time.`,
+      slot: "Time of day", slotO: ["Morning", "Afternoon", "Evening"], noVisit: "No visit needed, quote me by phone",
+      addr: "Street address", postal: "Postal code", name: "Your name", phone: "Your phone", pref: "How should they reach you?", prefO: ["Text", "Call", "Email"],
+      email: "Email (optional)", notes: "Anything else? (steep driveway, parked cars, gate code)",
+      next: "Next", back: "Back", review: "Review my answers",
+      sumT: "Here's your request", sendSms: `Text this to ${n}`, call: `Call ${BIZ.phone}`, copy: "Copy my answers", copied: "Copied",
+      note: `This is a concept website, so the form doesn't send anything on its own. "Text this" opens your messages with your answers ready to send to ${n}.`,
+      errReq: "Please answer the questions above to continue.", errPhone: "Please enter a 10-digit phone number.", errVisit: "Pick a day and a time of day, or choose a phone quote.",
+      sumK: { prop: "Property", size: "Size", surf: "Surface", svc: "Clear", plan: "Plan", start: "Come out", leave: "Leave by", visit: "In-person quote", addr: "Address", who: "Contact", notes: "Notes" },
+      smsHi: `Hi ${n}, I'd like a snow removal quote.`, byPhone: "By phone", dows: ["S","M","T","W","T","F","S"], locale: "en-CA"
+    },
+    fr: {
+      steps: ["Votre propriété", "Vos besoins", "Soumission en personne", "Adresse et coordonnées", "Vérifier et envoyer"],
+      prop: "Quel type de propriété?", propO: ["Maison", "Maison en rangée", "Commerce ou stationnement", "Condo ou immeuble"],
+      size: "Quelle est la taille de l'entrée ou du stationnement?", sizeO: ["1 voiture", "2 voitures", "3 ou 4 voitures", "Longue ou rurale (5+)", "Stationnement commercial"],
+      surf: "Quelle est la surface?", surfH: "Le pavé uni et le gravier demandent un autre réglage de lame.", surfO: ["Asphalte", "Pavé uni", "Gravier", "Je ne sais pas"],
+      svc: "Que faut-il déneiger?", svcH: "Choisissez tout ce qui s'applique.", svcO: ["Entrée", "Allée et marches", "Banc de neige de la ville au bout de l'entrée", "Salage ou sablage", "Toit"],
+      plan: "Quel forfait voulez-vous?", planO: ["Contrat saisonnier", "À la visite, sur appel", "Nettoyage unique"],
+      start: "Quand doivent-ils passer?", startO: ["Après 2 à 3 cm", "Après 5 cm", "Seulement après les grosses tempêtes (10 cm+)"],
+      leave: "À quelle heure partez-vous le matin?", leaveO: ["Avant 6 h", "6 h à 7 h", "7 h à 8 h", "Après 8 h", "Ça varie"],
+      visit: "Choisissez une journée pour une soumission en personne", visitH: `Les jours de fermeture de ${n} sont grisés. L'heure exacte sera confirmée.`,
+      slot: "Moment de la journée", slotO: ["Matin", "Après-midi", "Soir"], noVisit: "Pas de visite, soumission par téléphone",
+      addr: "Adresse", postal: "Code postal", name: "Votre nom", phone: "Votre téléphone", pref: "Comment vous joindre?", prefO: ["Texto", "Appel", "Courriel"],
+      email: "Courriel (facultatif)", notes: "Autre chose? (entrée en pente, voitures stationnées, code de barrière)",
+      next: "Suivant", back: "Retour", review: "Vérifier mes réponses",
+      sumT: "Voici votre demande", sendSms: `Texter à ${n}`, call: `Appeler le ${BIZ.phone}`, copy: "Copier mes réponses", copied: "Copié",
+      note: `Ceci est un site conceptuel : le formulaire n'envoie rien par lui-même. « Texter » ouvre vos messages avec vos réponses, prêtes à envoyer à ${n}.`,
+      errReq: "Veuillez répondre aux questions ci-dessus pour continuer.", errPhone: "Veuillez entrer un numéro à 10 chiffres.", errVisit: "Choisissez une journée et un moment, ou une soumission par téléphone.",
+      sumK: { prop: "Propriété", size: "Taille", surf: "Surface", svc: "À déneiger", plan: "Forfait", start: "Passage", leave: "Départ", visit: "Soumission en personne", addr: "Adresse", who: "Coordonnées", notes: "Notes" },
+      smsHi: `Bonjour ${n}, j'aimerais une soumission de déneigement.`, byPhone: "Par téléphone", dows: ["D","L","M","M","J","V","S"], locale: "fr-CA"
+    }
+  };
+  const D = { prop: -1, size: -1, surf: -1, svc: [], plan: -1, start: -1, leave: -1, day: null, slot: -1, noVisit: false,
+              addr: "", postal: "", name: "", phone: "", pref: 0, email: "", notes: "" };
+  let step = 0, err = "", monthOffset = 0;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const lastDay = new Date(today); lastDay.setDate(today.getDate() + 28);
+
+  const radios = (key, opts, multi) => `<div class="opts">${opts.map((o, i) => `<label class="opt"><input type="${multi ? "checkbox" : "radio"}" name="${key}" value="${i}" ${multi ? (D[key].includes(i) ? "checked" : "") : (D[key] === i ? "checked" : "")}><span>${esc(o)}</span></label>`).join("")}</div>`;
+  const fs = (legend, body, hint) => `<fieldset><legend>${esc(legend)}</legend>${hint ? `<p class="hint">${esc(hint)}</p>` : ""}${body}</fieldset>`;
+  const field = (key, label, type = "text", extra = "") => `<div class="field"><label for="f_${key}">${esc(label)}</label><input id="f_${key}" name="${key}" type="${type}" value="${esc(D[key])}" ${extra}></div>`;
+
+  function calendar(t){
+    const base = new Date(today.getFullYear(), today.getMonth() + monthOffset, 1);
+    const title = base.toLocaleDateString(t.locale, { month: "long", year: "numeric" });
+    const canPrev = monthOffset > 0, canNext = new Date(base.getFullYear(), base.getMonth() + 1, 1) <= lastDay;
+    const days = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+    let cells = t.dows.map(d => `<span class="dow" aria-hidden="true">${d}</span>`).join("");
+    cells += `<span class="blank"></span>`.repeat(base.getDay());
+    for (let d = 1; d <= days; d++) {
+      const dt = new Date(base.getFullYear(), base.getMonth(), d);
+      const ok = dt > today && dt <= lastDay && BIZ.openDays.includes(dt.getDay()) && !D.noVisit;
+      const sel = D.day && dt.getTime() === D.day.getTime();
+      cells += `<button type="button" data-day="${dt.getTime()}" ${ok ? "" : "disabled"} aria-pressed="${!!sel}" aria-label="${esc(dt.toLocaleDateString(t.locale, { weekday: "long", month: "long", day: "numeric" }))}">${d}</button>`;
+    }
+    return `<div class="cal"><div class="cal-head"><button type="button" class="back" data-month="-1" ${canPrev ? "" : "disabled"} aria-label="Previous month">‹</button><span>${esc(title)}</span><button type="button" class="back" data-month="1" ${canNext ? "" : "disabled"} aria-label="Next month">›</button></div><div class="cal-grid">${cells}</div></div>`;
+  }
+
+  function summary(t){
+    const pick = (k, o) => D[k] >= 0 ? o[D[k]] : "—";
+    const visit = D.noVisit ? t.noVisit : `${D.day.toLocaleDateString(t.locale, { weekday: "long", month: "long", day: "numeric" })}, ${t.slotO[D.slot]}`;
+    return [
+      [t.sumK.prop, pick("prop", t.propO)], [t.sumK.size, pick("size", t.sizeO)], [t.sumK.surf, pick("surf", t.surfO)],
+      [t.sumK.svc, D.svc.map(i => t.svcO[i]).join(", ")], [t.sumK.plan, pick("plan", t.planO)], [t.sumK.start, pick("start", t.startO)],
+      [t.sumK.leave, pick("leave", t.leaveO)], [t.sumK.visit, visit], [t.sumK.addr, `${D.addr}${D.postal ? ", " + D.postal.toUpperCase() : ""}`],
+      [t.sumK.who, `${D.name}, ${D.phone} (${t.prefO[D.pref]})${D.email ? ", " + D.email : ""}`], ...(D.notes ? [[t.sumK.notes, D.notes]] : [])
+    ];
+  }
+
+  function render(){
+    const t = L[lang];
+    P.innerHTML = t.steps.map((s, i) => `<li class="${i < step ? "done" : i === step ? "now" : ""}" ${i === step ? 'aria-current="step"' : ""}>${esc(s)}</li>`).join("");
+    let h = "";
+    if (step === 0) h = fs(t.prop, radios("prop", t.propO)) + fs(t.size, radios("size", t.sizeO)) + fs(t.surf, radios("surf", t.surfO), t.surfH);
+    if (step === 1) h = fs(t.svc, radios("svc", t.svcO, true), t.svcH) + fs(t.plan, radios("plan", t.planO)) + fs(t.start, radios("start", t.startO)) + fs(t.leave, radios("leave", t.leaveO));
+    if (step === 2) h = fs(t.visit, calendar(t), t.visitH) + fs(t.slot, radios("slot", t.slotO)) +
+      `<label class="opt"><input type="checkbox" name="noVisit" ${D.noVisit ? "checked" : ""}><span>${esc(t.noVisit)}</span></label>`;
+    if (step === 3) h = `<div class="row2">${field("addr", t.addr, "text", 'autocomplete="street-address"')}${field("postal", t.postal, "text", 'autocomplete="postal-code" maxlength="7"')}</div>
+      <div class="row2">${field("name", t.name, "text", 'autocomplete="name"')}${field("phone", t.phone, "tel", 'autocomplete="tel"')}</div>
+      ${fs(t.pref, radios("pref", t.prefO))}${field("email", t.email, "email", 'autocomplete="email"')}
+      <div class="field"><label for="f_notes">${esc(t.notes)}</label><textarea id="f_notes" name="notes" rows="3">${esc(D.notes)}</textarea></div>`;
+    if (step === 4) {
+      const rows = summary(t);
+      const body = [t.smsHi, ...rows.map(([k, v]) => `${k}: ${v}`)].join("\n");
+      h = `<fieldset><legend>${esc(t.sumT)}</legend><dl class="sum">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        <div class="done-actions"><a class="btn btn-amber" href="sms:${BIZ.tel}?&body=${encodeURIComponent(body)}">${esc(t.sendSms)}</a>
+        <a class="btn btn-line" href="tel:${BIZ.tel}">${esc(t.call)}</a>
+        <button type="button" class="btn btn-line" id="qCopy">${esc(t.copy)}</button></div>
+        <p class="q-note">${esc(t.note)}</p></fieldset>`;
+      F.dataset.body = body;
+    }
+    h += `<p class="err" role="alert">${esc(err)}</p><div class="q-nav">${step < 4 ? `<button type="submit" class="btn btn-amber">${esc(step === 3 ? t.review : t.next)}</button>` : ""}${step > 0 ? `<button type="button" class="back" id="qBack">${esc(t.back)}</button>` : ""}</div>`;
+    F.innerHTML = h;
+  }
+
+  function collect(){
+    F.querySelectorAll("input,textarea").forEach(el => {
+      if (el.name === "svc") { D.svc = [...F.querySelectorAll('input[name="svc"]:checked')].map(x => +x.value); }
+      else if (el.name === "noVisit") { D.noVisit = el.checked; }
+      else if (el.type === "radio") { if (el.checked) D[el.name] = +el.value; }
+      else if (el.name in D) { D[el.name] = el.value.trim(); }
+    });
+  }
+  function valid(){
+    const t = L[lang];
+    if (step === 0 && (D.prop < 0 || D.size < 0)) return t.errReq;
+    if (step === 1 && (!D.svc.length || D.plan < 0)) return t.errReq;
+    if (step === 2 && !D.noVisit && (!D.day || D.slot < 0)) return t.errVisit;
+    if (step === 3) { if (!D.addr || !D.name) return t.errReq; if (D.phone.replace(/\D/g, "").replace(/^1/, "").length !== 10) return t.errPhone; }
+    return "";
+  }
+  F.addEventListener("change", collect);
+  F.addEventListener("input", e => { if (e.target.matches("input[type=text],input[type=tel],input[type=email],textarea")) collect(); });
+  F.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.day) { collect(); D.day = new Date(+b.dataset.day); err = ""; render(); F.querySelector(`[data-day="${b.dataset.day}"]`)?.focus(); }
+    else if (b.dataset.month) { collect(); monthOffset += +b.dataset.month; render(); }
+    else if (b.id === "qBack") { collect(); err = ""; step--; render(); F.querySelector("legend")?.scrollIntoView({ block: "nearest" }); }
+    else if (b.id === "qCopy") { navigator.clipboard?.writeText(F.dataset.body || "").then(() => { b.textContent = L[lang].copied; }).catch(() => {}); }
+  });
+  F.addEventListener("change", e => { if (e.target.name === "noVisit") { if (D.noVisit) { D.day = null; D.slot = -1; } render(); } });
+  F.addEventListener("submit", e => {
+    e.preventDefault(); collect(); err = valid(); if (!err) step++;
+    render(); if (!err) document.getElementById("quote").scrollIntoView({ block: "start" });
+  });
+  window.__renderQuote = render;
+  render();
+})();
+
+loadLive().catch(() => {});
+try { if (localStorage.getItem("lang") === "fr") applyLang("fr"); } catch(e) {}
+}
+</script>
+</body>
+</html>
