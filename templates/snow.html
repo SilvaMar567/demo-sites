@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ name }} | Snow removal in {{ area }}, Ottawa</title>
+<meta name="description" content="Concept website for {{ name }}, prepared by {{ brand.name }}. Not affiliated with {{ name }}.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#081626; --navy:#0E2238; --navy-2:#16314F; --ice:#BFE3F5; --glacier:#6FB6DE;
+  --snow:#F4F8FB; --ink:#0E2238; --muted:#4A6178; --beacon:#F2B134; --beacon-dk:#D99A1E;
+  --radius-s:6px; --radius-l:14px;
+  --display:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --body:"Barlow", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--snow)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beacon);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;margin-bottom:.75rem}
+h3{font-size:1.45rem;font-weight:700}
+p{margin:0 0 1rem}
+.lede{color:var(--muted);max-width:60ch}
+
+/* Concept banner */
+.concept{background:var(--ice);color:var(--navy);font-size:.9rem;padding:.55rem 0}
+.concept .wrap{display:flex;gap:.75rem 1.25rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.concept strong{font-weight:600}
+.concept a{font-weight:600;white-space:nowrap}
+
+/* Header */
+.top{background:var(--night);color:#fff;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.45rem;text-decoration:none;line-height:1.1}
+.top-actions{display:flex;align-items:center;gap:.6rem}
+.lang{background:transparent;border:1.5px solid rgba(191,227,245,.5);color:var(--ice);font:600 .85rem var(--body);padding:.35rem .6rem;border-radius:var(--radius-s);cursor:pointer}
+.lang:hover{border-color:var(--ice)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font:700 1.15rem var(--display);letter-spacing:.02em;text-decoration:none;padding:.8rem 1.25rem;border-radius:var(--radius-s);border:2px solid transparent;cursor:pointer;line-height:1}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn-beacon{background:var(--beacon);color:var(--night)}
+.btn-beacon:hover{background:var(--beacon-dk)}
+.btn-ghost{border-color:var(--ice);color:var(--ice);background:transparent}
+.btn-ghost:hover{background:rgba(191,227,245,.12)}
+.top .btn{padding:.6rem 1rem;font-size:1.05rem}
+
+/* Hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4.5rem 0 5.5rem}
+.hero h1{font-size:clamp(3rem,7.4vw,5.9rem);font-weight:800;text-wrap:balance}
+.hero h1 .where{display:block;color:var(--ice)}
+.hero .sub{font-size:1.2rem;color:#D6E6F2;max-width:46ch;margin:1.25rem 0 1.75rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.stars{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.75rem;color:#D6E6F2;font-size:1rem;text-decoration:none}
+.stars .s{color:var(--beacon);letter-spacing:.1em;font-size:1.15rem}
+.stars b{color:#fff;font-family:var(--display);font-size:1.5rem}
+.hero-photo{position:relative;aspect-ratio:4/5;border-radius:var(--radius-l);overflow:hidden;background:var(--navy-2);box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.hero-photo img,.hero-photo svg{width:100%;height:100%;object-fit:cover}
+.photo-credit{position:absolute;left:.6rem;bottom:.6rem;background:rgba(8,22,38,.72);color:#fff;font-size:.72rem;padding:.2rem .5rem;border-radius:4px}
+.photo-credit a{color:#fff}
+/* Plow-blade edge: the hero ends in a hazard-striped blade */
+.blade{height:22px;background:repeating-linear-gradient(-45deg,var(--beacon) 0 18px,var(--night) 18px 36px);clip-path:polygon(0 0,100% 0,100% 100%,0 35%)}
+
+/* Facts strip */
+.facts{background:#fff;border-bottom:1px solid #DCE7EF}
+.facts ul{list-style:none;margin:0 auto;padding:1.4rem 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.facts li{display:flex;gap:.75rem;align-items:center;font-weight:500}
+.facts .ic{width:44px;height:44px;border-radius:50%;background:var(--snow);display:grid;place-items:center;flex:none;color:var(--navy)}
+.facts .ic svg{width:22px;height:22px}
+.facts small{display:block;color:var(--muted);font-weight:400;font-size:.88rem;line-height:1.3}
+
+section{padding:5rem 0}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.5rem;border-top:2px solid var(--navy)}
+.svc{padding:1.75rem 1.5rem 1.75rem 0;border-bottom:1px solid #CFDDE8}
+.svc:not(:nth-child(3n+1)){padding-left:1.5rem;border-left:1px solid #CFDDE8}
+.svc svg{width:34px;height:34px;color:var(--glacier);margin-bottom:.8rem}
+.svc p{color:var(--muted);margin:.4rem 0 0}
+.note{font-size:.9rem;color:var(--muted);margin-top:1.25rem}
+
+/* Contract steps (a real sequence, so they're numbered) */
+.steps{background:var(--night);color:#fff}
+.steps .lede{color:#B9CCDC}
+.steps ol{list-style:none;padding:0;margin:2.5rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:step}
+.steps li{counter-increment:step;border-top:3px solid var(--beacon);padding-top:1.25rem}
+.steps li::before{content:counter(step);font:800 3.2rem/1 var(--display);color:var(--ice);display:block;margin-bottom:.5rem}
+.steps li p{color:#B9CCDC;margin:.4rem 0 0}
+
+/* Photos */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:2rem}
+.gallery figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:var(--radius-s);overflow:hidden;background:#DCE7EF}
+.gallery img{width:100%;height:100%;object-fit:cover}
+
+/* Reviews */
+.reviews{background:#fff}
+.rev-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:1rem}
+.score b{font:800 3.6rem/1 var(--display)}
+.score .s{color:var(--beacon);font-size:1.3rem;letter-spacing:.1em}
+.score small{display:block;color:var(--muted)}
+.rev-list{columns:3 300px;column-gap:1.5rem;margin-top:2.25rem}
+.rev{break-inside:avoid;margin:0 0 1.5rem;padding:1.4rem 1.4rem 1.2rem;background:var(--snow);border-radius:var(--radius-l);border-left:4px solid var(--glacier)}
+.rev .s{color:var(--beacon);letter-spacing:.08em}
+.rev blockquote{margin:.5rem 0 .9rem;font-size:1rem}
+.rev footer{font-size:.9rem;color:var(--muted)}
+.rev footer a{color:var(--ink);font-weight:600;text-decoration:none}
+.attr{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+
+/* Area */
+.area-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem;padding:0;list-style:none}
+.chips li{background:#fff;border:1.5px solid #CFDDE8;border-radius:999px;padding:.35rem .9rem;font-weight:500}
+.chips li.home{background:var(--navy);border-color:var(--navy);color:#fff}
+.map{border-radius:var(--radius-l);overflow:hidden;aspect-ratio:4/3;background:#DCE7EF;border:1px solid #CFDDE8}
+.map iframe{width:100%;height:100%;border:0}
+.map-fallback{display:grid;place-items:center;height:100%;text-align:center;padding:2rem}
+
+/* FAQ */
+.faq{background:#fff}
+.faq-list{max-width:760px;margin-top:2rem}
+details{border-bottom:1px solid #CFDDE8}
+summary{cursor:pointer;list-style:none;padding:1.2rem 2.5rem 1.2rem 0;font:700 1.35rem var(--display);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:.4rem;top:50%;width:12px;height:12px;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{color:var(--muted);padding-bottom:1rem;max-width:65ch}
+
+/* Contact */
+.contact{background:var(--navy);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem}
+.contact h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+.contact .lede{color:#B9CCDC;margin-top:.5rem}
+.big-phone{font:800 clamp(2rem,5vw,3rem)/1 var(--display);color:var(--beacon);text-decoration:none;display:inline-block;margin:1rem 0 1.5rem}
+.hours{width:100%;border-collapse:collapse;font-size:1rem}
+.hours td{padding:.5rem 0;border-bottom:1px solid rgba(191,227,245,.18)}
+.hours td+td{text-align:right;color:#D6E6F2}
+.contact .addr{color:#B9CCDC;margin-top:1.25rem}
+.contact .addr a{color:var(--ice)}
+.foot{background:var(--night);color:#8FA6BA;font-size:.88rem;padding:1.5rem 0 6rem}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.foot a{color:var(--ice)}
+
+/* Mobile call bar */
+.callbar{display:none}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:2rem;padding:3rem 0 4rem}
+  .hero-photo{aspect-ratio:16/10;order:-1}
+  .facts ul{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .svc,.svc:not(:nth-child(3n+1)){padding:1.5rem 1rem 1.5rem 0;border-left:0}
+  .svc:nth-child(even){padding-left:1rem;border-left:1px solid #CFDDE8}
+  .steps ol{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .area-grid,.contact-grid{grid-template-columns:1fr}
+  section{padding:3.75rem 0}
+  .top .btn .label{display:none}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:var(--night);box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+  .callbar .btn{justify-content:center}
+}
+@media (max-width:520px){
+  .services-grid{grid-template-columns:1fr}
+  .svc:nth-child(even){padding-left:0;border-left:0}
+  .facts ul{grid-template-columns:1fr}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span data-i18n="concept"><strong>Concept website</strong> prepared by {{ brand.name }}. Not affiliated with {{ name }}.</span>
+    <a href="tel:{{ brand.phone_tel }}" data-i18n="conceptCta">Like it? Call {{ brand.phone_display }}</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">{{ name }}</a>
+    <div class="top-actions">
+      <button class="lang" type="button" id="lang" aria-label="Français">FR</button>
+      {% if phone_tel %}<a class="btn btn-beacon" href="tel:{{ phone_tel }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span class="label">{{ phone_display }}</span></a>{% endif %}
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1 id="h1"><span data-i18n="heroA">Snow removal</span> <span class="where"><span data-i18n="heroIn">in</span> {{ area }}</span></h1>
+      <p class="sub" data-i18n="heroSub">Driveways, walkways and lots cleared by a local Ottawa crew, so you can get out the door after every storm.</p>
+      <div class="actions">
+        {% if phone_tel %}
+        <a class="btn btn-beacon" href="tel:{{ phone_tel }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span data-i18n="call">Call now</span></a>
+        <a class="btn btn-ghost" href="sms:{{ phone_tel }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span data-i18n="text">Text for a quote</span></a>
+        {% endif %}
+      </div>
+      {% if show_rating %}
+      <a class="stars" href="{{ maps_url }}" target="_blank" rel="noopener"><b>{{ rating_text }}</b><span class="s" aria-hidden="true">★★★★★</span><span><span data-i18n-n="ratingLine" data-n="{{ review_count }}">from {{ review_count }} Google reviews</span></span></a>
+      {% endif %}
+    </div>
+    <div class="hero-photo" id="heroPhoto">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a snow plow clearing a driveway at night">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081626"/><stop offset="1" stop-color="#16314F"/></linearGradient></defs>
+        <rect width="400" height="500" fill="url(#sky)"/>
+        <g fill="#BFE3F5" opacity=".18"><path d="M0 300 L60 240 L110 280 L170 210 L240 290 L300 230 L400 300 V500 H0z"/></g>
+        <path d="M0 360 C80 330 160 350 230 335 S360 320 400 340 V500 H0z" fill="#E7F2F9"/>
+        <path d="M0 420 C90 395 200 415 400 395 V500 H0z" fill="#F4F8FB"/>
+        <g transform="translate(110 318)">
+          <rect x="40" y="0" width="120" height="58" rx="6" fill="#0E2238"/>
+          <rect x="112" y="-34" width="56" height="44" rx="6" fill="#0E2238"/>
+          <rect x="122" y="-26" width="36" height="22" rx="3" fill="#6FB6DE"/>
+          <rect x="132" y="-46" width="16" height="10" rx="3" fill="#F2B134"/>
+          <path d="M164 18 L206 8 L216 66 L164 66z" fill="#F2B134"/><circle cx="140" cy="-41" r="26" fill="#F2B134" opacity=".16"/>
+          <circle cx="70" cy="62" r="17" fill="#081626"/><circle cx="140" cy="62" r="17" fill="#081626"/>
+          <circle cx="70" cy="62" r="7" fill="#6FB6DE"/><circle cx="140" cy="62" r="7" fill="#6FB6DE"/>
+        </g>
+        
+        <g fill="#fff"><circle cx="40" cy="60" r="2.4"/><circle cx="120" cy="110" r="1.8"/><circle cx="210" cy="50" r="2.2"/><circle cx="330" cy="90" r="2.6"/><circle cx="370" cy="170" r="1.8"/><circle cx="70" cy="190" r="2"/><circle cx="180" cy="160" r="2.6"/><circle cx="260" cy="200" r="1.8"/><circle cx="20" cy="260" r="2.2"/><circle cx="350" cy="250" r="2.2"/><circle cx="150" cy="240" r="1.6"/><circle cx="300" cy="140" r="1.6"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="blade" aria-hidden="true"></div>
+</section>
+
+<div class="facts">
+  <ul class="wrap">
+    {% if show_rating %}<li><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .7-5.3 4.8 1.6 7-6.3-3.8L5.7 21l1.6-7L2 9.3l7-.7z"/></svg></span><span>{{ rating_text }} / 5<small data-i18n-n="reviewsOnGoogle" data-n="{{ review_count }}">{{ review_count }} reviews on Google</small></span></li>{% endif %}
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>{% if is_247 %}<span data-i18n="open247">Open 24/7</span><small data-i18n="open247Sub">Including storm nights</small>{% elif hours %}<span data-i18n="hoursListed">Hours listed below</span><small data-i18n="hoursSub">Call to book a visit</small>{% else %}<span data-i18n="callHours">Call for hours</span><small data-i18n="hoursSub">Call to book a visit</small>{% endif %}</span></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>{{ area }}<small data-i18n="localOttawa">Local Ottawa business</small></span></li>
+    <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M4.9 18 19.1 6"/></svg></span><span data-i18n="seasonal">Seasonal plans<small>Driveways and lots</small></span></li>
+  </ul>
+</div>
+
+<section id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <h2 id="svc-h" data-i18n="svcH">What {{ name }} clears</h2>
+    <p class="lede" data-i18n="svcLede">From a single driveway to a full parking lot, one call covers the whole winter.</p>
+    <div class="services-grid">
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 20h18M5 20V10l7-5 7 5v10"/><path d="M9 20v-5h6v5"/></svg><h3 data-i18n="s1">Driveway plowing</h3><p data-i18n="s1p">Your driveway cleared after each snowfall, so you can leave on time.</p></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3 data-i18n="s2">Seasonal contracts</h3><p data-i18n="s2p">One price for the whole winter. No calling around after every storm.</p></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h4v-4h4v-4h4V8h4"/></svg><h3 data-i18n="s3">Walkways and steps</h3><p data-i18n="s3p">Shovelling for front walks, steps and porches.</p></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="8" r="1.5"/><circle cx="14" cy="6" r="1.5"/><circle cx="11" cy="13" r="1.5"/><circle cx="17" cy="12" r="1.5"/><circle cx="6" cy="16" r="1.5"/><path d="M3 21h18"/></svg><h3 data-i18n="s4">Salting and de-icing</h3><p data-i18n="s4p">Salt or sand on icy spots to help prevent slips.</p></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg><h3 data-i18n="s5">Commercial lots</h3><p data-i18n="s5p">Parking lots and entrances for stores, offices and condos.</p></div>
+      <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12 12 4l10 8"/><path d="M5 10v10h14V10"/><path d="M7 7.5h10" stroke-dasharray="2 2"/></svg><h3 data-i18n="s6">Roof snow removal</h3><p data-i18n="s6p">Heavy snow taken off roofs before it causes damage.</p></div>
+    </div>
+    <p class="note" data-i18n="svcNote">Services shown are typical for snow removal in Ottawa. {{ name }} confirms its exact list when you call.</p>
+  </div>
+</section>
+
+<section class="steps" aria-labelledby="steps-h">
+  <div class="wrap">
+    <h2 id="steps-h" data-i18n="stepsH">How a seasonal contract works</h2>
+    <p class="lede" data-i18n="stepsLede">Set it up once in the fall or mid-winter, then stop thinking about snow.</p>
+    <ol>
+      <li><h3 data-i18n="st1">Call or text</h3><p data-i18n="st1p">Share your address and the size of your driveway or lot.</p></li>
+      <li><h3 data-i18n="st2">Pick a plan</h3><p data-i18n="st2p">Choose per-visit service or one price for the season.</p></li>
+      <li><h3 data-i18n="st3">Wake up to a clear driveway</h3><p data-i18n="st3p">They come out when snow reaches the amount set in your plan.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="photos" aria-labelledby="ph-h" hidden>
+  <div class="wrap">
+    <h2 id="ph-h" data-i18n="phH">On the job</h2>
+    <div class="gallery" id="gallery"></div>
+    <p class="attr" data-i18n="phAttr">Photos from Google Maps.</p>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="rv-h" hidden>
+  <div class="wrap">
+    <div class="rev-head">
+      <div>
+        <h2 id="rv-h" data-i18n="rvH">What customers say</h2>
+        <p class="lede" data-i18n="rvLede">Recent reviews of {{ name }} on Google.</p>
+      </div>
+      {% if rating %}<div class="score"><b>{{ rating_text }}</b><div><span class="s" aria-hidden="true">★★★★★</span><small data-i18n-n="reviewsOnGoogle" data-n="{{ review_count }}">{{ review_count }} reviews on Google</small></div></div>{% endif %}
+    </div>
+    <div class="rev-list" id="revList"></div>
+    <p class="attr"><span data-i18n="rvAttr">Reviews from Google.</span> <a href="{{ maps_url }}" target="_blank" rel="noopener" data-i18n="rvAll">Read all reviews</a></p>
+  </div>
+</section>
+
+<section id="area" aria-labelledby="ar-h">
+  <div class="wrap area-grid">
+    <div>
+      <h2 id="ar-h" data-i18n="arH">Serving {{ area }} and nearby</h2>
+      <p class="lede" data-i18n="arLede">Based in {{ area }}. Call with your address to check whether your street is on the route.</p>
+      <ul class="chips">
+        <li class="home">{{ area }}</li>
+        {% for n in nearby %}<li>{{ n }}</li>{% endfor %}
+      </ul>
+      {% if phone_tel %}<a class="btn btn-beacon" href="tel:{{ phone_tel }}" data-i18n="checkStreet">Check my street</a>{% endif %}
+    </div>
+    <div class="map" id="map">
+      {% if browser_key %}
+      <iframe title="Map of {{ name }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed/v1/place?key={{ browser_key }}&q=place_id:{{ place_id }}"></iframe>
+      {% else %}
+      <div class="map-fallback"><div><p data-i18n="mapPreview">Live Google map appears here.</p><a class="btn btn-ghost" style="color:var(--navy);border-color:var(--navy)" href="{{ maps_url }}" target="_blank" rel="noopener" data-i18n="openMaps">Open in Google Maps</a></div></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h" data-i18n="faqH">Snow removal questions</h2>
+    <div class="faq-list">
+      <details><summary data-i18n="q1">When do you come out after a snowfall?</summary><p data-i18n="a1">Most plans start once a set amount of snow has fallen, often around 5 cm. Ask {{ name }} what triggers a visit on their plans.</p></details>
+      <details><summary data-i18n="q2">How do seasonal contracts work?</summary><p data-i18n="a2">You pay one price for the winter, often split into a few payments, and the crew comes out whenever snow passes the amount in your plan.</p></details>
+      <details><summary data-i18n="q3">Do you clear the snowbank the city plow leaves?</summary><p data-i18n="a3">Many Ottawa plans include clearing the bank at the end of the driveway. Ask when you call.</p></details>
+      <details><summary data-i18n="q4">Do you cover my street?</summary><p data-i18n="a4">{{ name }} is based in {{ area }}. Call or text your address to check.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="ct-h" data-i18n="ctH">Get on the route before the next storm</h2>
+      <p class="lede" data-i18n="ctLede">Call or text {{ name }} for a quote.</p>
+      {% if phone_tel %}<a class="big-phone" href="tel:{{ phone_tel }}">{{ phone_display }}</a>{% endif %}
+      <p class="addr">{% if address %}{{ address }}<br>{% endif %}<a href="{{ maps_url }}" target="_blank" rel="noopener" data-i18n="gbp">View on Google Maps</a></p>
+    </div>
+    <div>
+      {% if is_247 %}
+      <h3 data-i18n="hoursH">Hours</h3><p data-i18n="open247">Open 24/7</p>
+      {% elif hours %}
+      <h3 data-i18n="hoursH" style="margin-bottom:.5rem">Hours</h3>
+      <table class="hours"><tbody>
+        {% for d_en, d_fr, t_en, t_fr in hours %}<tr><td data-en="{{ d_en }}" data-fr="{{ d_fr }}">{{ d_en }}</td><td data-en="{{ t_en }}" data-fr="{{ t_fr }}">{{ t_en }}</td></tr>{% endfor %}
+      </tbody></table>
+      {% endif %}
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© {{ name }}</span>
+    <span data-i18n="footConcept">Concept website by {{ brand.name }}, not affiliated with {{ name }}. <a href="tel:{{ brand.phone_tel }}">{{ brand.phone_display }}</a></span>
+  </div>
+</footer>
+
+{% if phone_tel %}
+<nav class="callbar" aria-label="Contact">
+  <a class="btn btn-beacon" href="tel:{{ phone_tel }}" data-i18n="call">Call now</a>
+  <a class="btn btn-ghost" href="sms:{{ phone_tel }}" data-i18n="textShort">Text</a>
+</nav>
+{% endif %}
+
+<script>
+const BIZ = {{ {"name": name, "area": area, "placeId": place_id, "brand": brand.name, "brandPhone": brand.phone_display, "brandTel": brand.phone_tel} | tojson }};
+const KEY = {{ browser_key | tojson }};
+const PREVIEW = {{ preview_json | safe if preview_json else "null" }};
+const n = BIZ.name, a = BIZ.area;
+const T = {
+  en: {
+    concept: `<strong>Concept website</strong> prepared by ${BIZ.brand}. Not affiliated with ${n}.`,
+    conceptCta: `Like it? Call ${BIZ.brandPhone}`,
+    heroA: "Snow removal", heroIn: "in",
+    heroSub: "Driveways, walkways and lots cleared by a local Ottawa crew, so you can get out the door after every storm.",
+    call: "Call now", text: "Text for a quote", textShort: "Text",
+    ratingLine: c => `from ${c} Google reviews`, reviewsOnGoogle: c => `${c} reviews on Google`,
+    open247: "Open 24/7", open247Sub: "Including storm nights", hoursListed: "Hours listed below", callHours: "Call for hours", hoursSub: "Call to book a visit",
+    localOttawa: "Local Ottawa business", seasonal: "Seasonal plans<small>Driveways and lots</small>",
+    svcH: `What ${n} clears`, svcLede: "From a single driveway to a full parking lot, one call covers the whole winter.",
+    s1: "Driveway plowing", s1p: "Your driveway cleared after each snowfall, so you can leave on time.",
+    s2: "Seasonal contracts", s2p: "One price for the whole winter. No calling around after every storm.",
+    s3: "Walkways and steps", s3p: "Shovelling for front walks, steps and porches.",
+    s4: "Salting and de-icing", s4p: "Salt or sand on icy spots to help prevent slips.",
+    s5: "Commercial lots", s5p: "Parking lots and entrances for stores, offices and condos.",
+    s6: "Roof snow removal", s6p: "Heavy snow taken off roofs before it causes damage.",
+    svcNote: `Services shown are typical for snow removal in Ottawa. ${n} confirms its exact list when you call.`,
+    stepsH: "How a seasonal contract works", stepsLede: "Set it up once in the fall or mid-winter, then stop thinking about snow.",
+    st1: "Call or text", st1p: "Share your address and the size of your driveway or lot.",
+    st2: "Pick a plan", st2p: "Choose per-visit service or one price for the season.",
+    st3: "Wake up to a clear driveway", st3p: "They come out when snow reaches the amount set in your plan.",
+    phH: "On the job", phAttr: "Photos from Google Maps.",
+    rvH: "What customers say", rvLede: `Recent reviews of ${n} on Google.`, rvAttr: "Reviews from Google.", rvAll: "Read all reviews",
+    arH: `Serving ${a} and nearby`, arLede: `Based in ${a}. Call with your address to check whether your street is on the route.`,
+    checkStreet: "Check my street", mapPreview: "Live Google map appears here.", openMaps: "Open in Google Maps",
+    faqH: "Snow removal questions",
+    q1: "When do you come out after a snowfall?", a1: `Most plans start once a set amount of snow has fallen, often around 5 cm. Ask ${n} what triggers a visit on their plans.`,
+    q2: "How do seasonal contracts work?", a2: "You pay one price for the winter, often split into a few payments, and the crew comes out whenever snow passes the amount in your plan.",
+    q3: "Do you clear the snowbank the city plow leaves?", a3: "Many Ottawa plans include clearing the bank at the end of the driveway. Ask when you call.",
+    q4: "Do you cover my street?", a4: `${n} is based in ${a}. Call or text your address to check.`,
+    ctH: "Get on the route before the next storm", ctLede: `Call or text ${n} for a quote.`, gbp: "View on Google Maps", hoursH: "Hours",
+    footConcept: `Concept website by ${BIZ.brand}, not affiliated with ${n}. <a href="tel:${BIZ.brandTel}">${BIZ.brandPhone}</a>`,
+    langBtn: "FR", langLabel: "Français"
+  },
+  fr: {
+    concept: `<strong>Site Web conceptuel</strong> préparé par ${BIZ.brand}. Aucune affiliation avec ${n}.`,
+    conceptCta: `Vous l'aimez? Appelez le ${BIZ.brandPhone}`,
+    heroA: "Déneigement", heroIn: "à",
+    heroSub: "Entrées, trottoirs et stationnements déneigés par une équipe locale d'Ottawa, pour que vous puissiez partir à l'heure après chaque tempête.",
+    call: "Appeler", text: "Texto pour une soumission", textShort: "Texto",
+    ratingLine: c => `selon ${c} avis Google`, reviewsOnGoogle: c => `${c} avis sur Google`,
+    open247: "Ouvert 24 h sur 24, 7 jours sur 7", open247Sub: "Même les nuits de tempête", hoursListed: "Heures ci-dessous", callHours: "Appelez pour les heures", hoursSub: "Appelez pour réserver",
+    localOttawa: "Entreprise locale d'Ottawa", seasonal: "Forfaits saisonniers<small>Entrées et stationnements</small>",
+    svcH: `Ce que ${n} déneige`, svcLede: "D'une seule entrée à un grand stationnement, un seul appel couvre tout l'hiver.",
+    s1: "Déneigement d'entrées", s1p: "Votre entrée dégagée après chaque chute de neige, pour partir à l'heure.",
+    s2: "Contrats saisonniers", s2p: "Un seul prix pour tout l'hiver. Plus besoin d'appeler après chaque tempête.",
+    s3: "Trottoirs et marches", s3p: "Pelletage des allées, marches et perrons.",
+    s4: "Salage et déglaçage", s4p: "Sel ou sable sur les plaques de glace pour aider à prévenir les chutes.",
+    s5: "Stationnements commerciaux", s5p: "Stationnements et entrées de commerces, bureaux et condos.",
+    s6: "Déneigement de toitures", s6p: "La neige lourde retirée des toits avant qu'elle cause des dommages.",
+    svcNote: `Ces services sont typiques du déneigement à Ottawa. ${n} confirme sa liste exacte lors de votre appel.`,
+    stepsH: "Comment fonctionne un contrat saisonnier", stepsLede: "Inscrivez-vous une fois, à l'automne ou en plein hiver, et oubliez la neige.",
+    st1: "Appelez ou textez", st1p: "Donnez votre adresse et la taille de votre entrée ou stationnement.",
+    st2: "Choisissez un forfait", st2p: "Service à la visite ou un seul prix pour la saison.",
+    st3: "Réveillez-vous avec une entrée dégagée", st3p: "L'équipe passe quand la neige atteint la quantité prévue à votre forfait.",
+    phH: "Sur le terrain", phAttr: "Photos tirées de Google Maps.",
+    rvH: "Ce que disent les clients", rvLede: `Avis récents sur ${n} dans Google.`, rvAttr: "Avis tirés de Google.", rvAll: "Lire tous les avis",
+    arH: `Au service de ${a} et des environs`, arLede: `Basée à ${a}. Appelez avec votre adresse pour savoir si votre rue est sur la route.`,
+    checkStreet: "Vérifier ma rue", mapPreview: "La carte Google s'affiche ici.", openMaps: "Ouvrir dans Google Maps",
+    faqH: "Questions sur le déneigement",
+    q1: "Quand passez-vous après une chute de neige?", a1: `La plupart des forfaits commencent après une certaine quantité de neige, souvent environ 5 cm. Demandez à ${n} ce qui déclenche une visite.`,
+    q2: "Comment fonctionnent les contrats saisonniers?", a2: "Vous payez un seul prix pour l'hiver, souvent en quelques versements, et l'équipe passe chaque fois que la neige dépasse la quantité prévue.",
+    q3: "Dégagez-vous le banc de neige laissé par la charrue de la ville?", a3: "Plusieurs forfaits à Ottawa incluent le dégagement du banc au bout de l'entrée. Demandez-le lors de votre appel.",
+    q4: "Desservez-vous ma rue?", a4: `${n} est basée à ${a}. Appelez ou textez votre adresse pour vérifier.`,
+    ctH: "Inscrivez-vous avant la prochaine tempête", ctLede: `Appelez ou textez ${n} pour une soumission.`, gbp: "Voir dans Google Maps", hoursH: "Heures",
+    footConcept: `Site conceptuel par ${BIZ.brand}, aucune affiliation avec ${n}. <a href="tel:${BIZ.brandTel}">${BIZ.brandPhone}</a>`,
+    langBtn: "EN", langLabel: "English"
+  }
+};
+let lang = "en";
+function applyLang(l){
+  lang = l; const t = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll("[data-i18n-n]").forEach(el => { el.textContent = t[el.dataset.i18nN](el.dataset.n); });
+  document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[l]; });
+  const b = document.getElementById("lang"); b.textContent = t.langBtn; b.setAttribute("aria-label", t.langLabel);
+  renderReviews();
+  try { localStorage.setItem("lang", l); } catch(e) {}
+}
+document.getElementById("lang").addEventListener("click", () => applyLang(lang === "en" ? "fr" : "en"));
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let REVIEWS = [];
+function renderReviews(){
+  const list = document.getElementById("revList");
+  if (!REVIEWS.length) return;
+  list.innerHTML = REVIEWS.map(r => `
+    <figure class="rev">
+      <span class="s" aria-label="${r.rating} / 5">${"★".repeat(Math.round(r.rating))}${"☆".repeat(5 - Math.round(r.rating))}</span>
+      <blockquote>${esc(r.text)}</blockquote>
+      <footer>${r.uri ? `<a href="${esc(r.uri)}" target="_blank" rel="noopener">${esc(r.author)}</a>` : esc(r.author)} · ${esc(r.when)}</footer>
+    </figure>`).join("");
+  document.getElementById("reviews").hidden = false;
+}
+function showPhotos(photos){
+  if (!photos.length) return;
+  const [first, ...rest] = photos;
+  const hero = document.getElementById("heroPhoto");
+  hero.innerHTML = `<img src="${esc(first.src)}" alt="Photo of ${esc(n)}"><span class="photo-credit">${first.credit}</span>`;
+  if (rest.length >= 2) {
+    document.getElementById("gallery").innerHTML = rest.slice(0, 6).map(p =>
+      `<figure><img loading="lazy" src="${esc(p.src)}" alt="Photo of ${esc(n)}"><span class="photo-credit">${p.credit}</span></figure>`).join("");
+    document.getElementById("photos").hidden = false;
+  }
+}
+
+async function loadLive(){
+  if (PREVIEW) { REVIEWS = PREVIEW.reviews || []; renderReviews(); showPhotos(PREVIEW.photos || []);
+    document.querySelector("#reviews .attr").textContent = "Sample reviews for this preview only. Real demo sites load each business's reviews live from Google."; return; }
+  if (!KEY) return;
+  // Load the Maps JavaScript API, then fetch this place's reviews and photos live from Google.
+  await new Promise((res, rej) => {
+    window.__mapsReady = res;
+    const s = document.createElement("script");
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(KEY)}&v=weekly&loading=async&callback=__mapsReady`;
+    s.async = true; s.onerror = rej; document.head.appendChild(s);
+  });
+  const { Place } = await google.maps.importLibrary("places");
+  const place = new Place({ id: BIZ.placeId });
+  await place.fetchFields({ fields: ["reviews", "photos"] });
+  REVIEWS = (place.reviews || []).filter(r => r.rating >= 4 && r.text).slice(0, 5).map(r => ({
+    rating: r.rating, text: r.text,
+    author: r.authorAttribution?.displayName || "Google user", uri: r.authorAttribution?.uri || "",
+    when: r.relativePublishTimeDescription || ""
+  }));
+  renderReviews();
+  showPhotos((place.photos || []).slice(0, 7).map(p => {
+    const at = (p.authorAttributions || [])[0];
+    return { src: p.getURI({ maxWidth: 1000 }), credit: at ? `<a href="${esc(at.uri)}" target="_blank" rel="noopener">${esc(at.displayName)}</a>` : "Google Maps" };
+  }));
+}
+loadLive().catch(() => {});
+try { if (localStorage.getItem("lang") === "fr") applyLang("fr"); } catch(e) {}
+</script>
+</body>
+</html>
